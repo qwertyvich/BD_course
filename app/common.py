@@ -1,50 +1,122 @@
 from decimal import Decimal, InvalidOperation
-from functools import wraps
 import secrets
-from flask import abort, g, redirect, render_template, request, session
-from app.db import connect
+import hmac
+
+from fastapi import Request, HTTPException
+from fastapi.responses import RedirectResponse
+from fastapi.templating import Jinja2Templates
+from starlette.formparsers import FormParser, MultiPartParser, MultiPartException
+from app.db import ROOT, connect
+
+templates = Jinja2Templates(directory=ROOT / "app/templates")
+MAX_BODY = 256 * 1024
 
 
-def db():
-    if "conn" not in g:
-        g.conn = connect()
-        g.conn.execute(
-            "SELECT set_config('store.actor',%s,true)", (str(session.get("uid", "guest")),)
+def abort(status, message=None):
+    raise HTTPException(status, detail=message)
+
+
+def redirect(url):
+    return RedirectResponse(url, status_code=302)
+
+
+async def check_form(request: Request):
+    """Принять ограниченную по размеру форму и проверить CSRF перед изменением данных."""
+    if request.method != "POST":
+        yield
+        return
+
+    async def limited_stream():
+        size = 0
+        async for chunk in request.stream():
+            size += len(chunk)
+            if size > MAX_BODY:
+                abort(413)
+            yield chunk
+
+    content_length = request.headers.get("content-length", "")
+    if content_length.isdigit() and int(content_length) > MAX_BODY:
+        abort(413)
+    media = request.headers.get("content-type", "").split(";")[0].lower()
+    if media == "multipart/form-data":
+        parser = MultiPartParser(request.headers, limited_stream(), max_files=1, max_fields=100)
+    elif media == "application/x-www-form-urlencoded":
+        parser = FormParser(request.headers, limited_stream())
+    else:
+        abort(400, "Ожидается HTML-форма.")
+    try:
+        form = await parser.parse()
+    except MultiPartException:
+        abort(400, "Некорректная форма загрузки.")
+    try:
+        if any(not isinstance(value, str) and key != "file" for key, value in form.multi_items()):
+            abort(400, "Файл можно приложить только в поле загрузки.")
+        token = form.get("csrf_token")
+        expected = request.session.get("csrf")
+        if (
+            not isinstance(token, str)
+            or not expected
+            or not hmac.compare_digest(token.encode(), expected.encode())
+        ):
+            abort(400, "Форма устарела. Откройте страницу ещё раз.")
+        request.state.form = form
+        yield
+    finally:
+        await form.close()
+
+
+def transaction(request: Request):
+    # Контекст psycopg фиксирует изменения при успехе и откатывает при исключении.
+    with connect() as conn:
+        request.state.conn = conn
+        uid = request.session.get("uid")
+        conn.execute("SELECT set_config('store.actor',%s,true)", (str(uid or "guest"),))
+        request.state.user = (
+            one(request, "SELECT id,name,email,role FROM customers WHERE id=%s", (uid,))
+            if uid
+            else None
         )
-    return g.conn
+        yield
 
 
-def rows(statement, args=None):
-    return db().execute(statement, args).fetchall()
+def one(request, statement, args=None):
+    return request.state.conn.execute(statement, args).fetchone()
 
 
-def one(statement, args=None):
-    return db().execute(statement, args).fetchone()
+def rows(request, statement, args=None):
+    return request.state.conn.execute(statement, args).fetchall()
 
 
 def access(role=None):
-    def decorate(fn):
-        @wraps(fn)
-        def checked(*args, **kwargs):
-            if not g.user:
-                return redirect("/login")
-            if role and g.user["role"] != role:
-                abort(403)
-            return fn(*args, **kwargs)
+    def check(request: Request):
+        user = request.state.user
+        if not user:
+            raise HTTPException(302, headers={"Location": "/login"})
+        if role and user["role"] != role:
+            abort(403)
 
-        return checked
-
-    return decorate
+    return check
 
 
-def csrf():
-    if "csrf" not in session:
-        session["csrf"] = secrets.token_urlsafe(32)
-    return session["csrf"]
+def flash(request, message):
+    request.session.setdefault("messages", []).append(message)
 
 
-def page(template, active, **kw):
-    return render_template(template, active=active, **kw)
+def page(request, template, active, status_code=200, **values):
+    if "csrf" not in request.session:
+        request.session["csrf"] = secrets.token_urlsafe(32)
+    return templates.TemplateResponse(
+        request=request,
+        name=template,
+        status_code=status_code,
+        context={
+            "active": active,
+            "user": getattr(request.state, "user", None),
+            "csrf_token": request.session["csrf"],
+            "flashes": request.session.pop("messages", []),
+            **values,
+        },
+    )
 
 
 def integer(value, low=1, high=2**63 - 1):
@@ -74,17 +146,35 @@ def label(value, limit):
     return value
 
 
-def paginate(statement, params, per_page=15):
+def paginate(request, statement, params, per_page=15):
     # Вызывающий код передаёт SQL с устойчивым ORDER BY. Пользовательские значения — параметры.
-    page_no = integer(request.args.get("page", 1), 1, 1000000)
+    page_no = integer(request.query_params.get("page", 1), 1, 1000000)
     records = rows(
-        statement + " LIMIT %s OFFSET %s", (*params, per_page + 1, (page_no - 1) * per_page)
+        request,
+        statement + " LIMIT %s OFFSET %s",
+        (*params, per_page + 1, (page_no - 1) * per_page),
     )
     return records[:per_page], {"number": page_no, "next": len(records) > per_page}
 
 
-def order_or_404(oid):
-    order = one("SELECT * FROM v_orders WHERE id=%s", (oid,))
-    if not order or (g.user["role"] != "admin" and order["customer_id"] != g.user["id"]):
+def order_or_404(request, oid):
+    order = one(request, "SELECT * FROM v_orders WHERE id=%s", (oid,))
+    if not order or (
+        request.state.user["role"] != "admin" and order["customer_id"] != request.state.user["id"]
+    ):
         abort(404)
     return order
+
+
+def form_contract(*fields, required=(), upload=False, quantities=False):
+    """Документация форм, обрабатываемых check_form."""
+    properties = {"csrf_token": {"type": "string", "description": "Токен из формы текущей сессии"}}
+    properties.update({name: {"type": "string"} for name in fields})
+    schema = {"type": "object", "properties": properties, "required": ["csrf_token", *required]}
+    if upload:
+        properties["file"] = {"type": "string", "format": "binary"}
+    if quantities:
+        schema["additionalProperties"] = {"type": "integer", "minimum": 0, "maximum": 20}
+        schema["example"] = {"csrf_token": "…", "qty_1": 2}
+    media = "multipart/form-data" if upload else "application/x-www-form-urlencoded"
+    return {"requestBody": {"required": True, "content": {media: {"schema": schema}}}}

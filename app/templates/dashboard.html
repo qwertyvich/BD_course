@@ -6,7 +6,7 @@
   <div><h1>Обзор продаж</h1><p class="subtitle">Оборот, заказы и наличие сертификатов</p></div>
   <a class="button" href="/admin/inventory">{{ icon('upload') }}Загрузить коды</a>
 </div>
-<section class="metrics" aria-label="Основные показатели">
+<section class="metrics dashboard-metrics" aria-label="Основные показатели">
   {% for label, metric, period, glyph in [
     ('Оборот', money(metrics.revenue), 'за 14 дней', 'wallet'),
     ('Оплачено заказов', number(metrics.paid), 'за 14 дней', 'paid'),
@@ -15,7 +15,7 @@
   <div class="metric"><div class="metric-label">{{ icon(glyph) }}{{ label }}</div><strong>{{ metric }}</strong><small>{{ period }}</small></div>
   {% endfor %}
 </section>
-<div class="analysis-grid">
+<div class="analysis-grid dashboard-charts">
   <section class="panel chart-panel">
     <div class="panel-heading">
       <div><h2>Динамика продаж</h2><p>Подтверждённые оплаты, ₽</p></div>
@@ -51,16 +51,27 @@
       </details>
     {% else %}<p class="empty">За выбранный период оплат пока нет.</p>{% endif %}
   </section>
-  <section class="panel stock-panel">
-    <div class="panel-heading"><div><h2>Остатки кодов</h2><p>Позиции с наименьшим запасом</p></div>{{ icon('inventory', 'heading-icon') }}</div>
-    {% if stock %}<ul class="stock-list">
-      {% for row in stock[:5] %}
-      <li><span class="stock-swatch swatch-{{ loop.index }}">{{ icon('ticket') }}</span><span class="stock-name">{{ row.name }}</span><strong>{{ number(row.available) }} <small>шт.</small></strong></li>
+  {% set groups = [('available', 'Свободны', inventory_mix.available|int), ('reserved', 'В резерве', inventory_mix.reserved|int), ('sold', 'Выданы', inventory_mix.sold|int)] %}
+  {% set all_codes = inventory_mix.available|int + inventory_mix.reserved|int + inventory_mix.sold|int %}
+  <section class="panel mix-panel">
+    <div class="panel-heading">
+      <div><h2>Состояние склада</h2><p>Все загруженные коды</p></div>
+      {{ icon('inventory', 'heading-icon') }}
+    </div>
+    <div class="mix-total"><strong>{{ number(all_codes) }}</strong><span>всего</span></div>
+    <div class="mix-bar" aria-hidden="true">
+      {% for key, label, count in groups if count > 0 %}<i class="mix-{{ key }}" style="flex-grow:{{ count }}"></i>{% endfor %}
+    </div>
+    <dl class="mix-legend" aria-label="Распределение кодов по состояниям">
+      {% for key, label, count in groups %}
+        <div><dt><i class="mix-{{ key }}" aria-hidden="true"></i>{{ label }}</dt>
+          <dd><small>{{ ('%.1f'|format(100 * count / all_codes)).replace('.', ',') if all_codes else '0' }} %</small><strong>{{ number(count) }}</strong></dd>
+        </div>
       {% endfor %}
-    </ul>{% else %}<p class="empty">В каталоге пока нет сертификатов.</p>{% endif %}
-    <a class="text-link stock-link" href="/admin/inventory">Открыть склад</a>
+    </dl>
   </section>
 </div>
+<div class="dashboard-registers">
 <section class="panel recent-panel">
   <div class="panel-heading"><div><h2>Последние заказы</h2></div><a href="/admin/orders" class="text-link">Все заказы</a></div>
   {% if recent %}<div class="table-wrap"><table>
@@ -71,4 +82,14 @@
     </tr>{% endfor %}</tbody>
   </table></div>{% else %}<p class="empty">Здесь появятся оформленные заказы.</p>{% endif %}
 </section>
+  <section class="panel stock-panel">
+    <div class="panel-heading"><div><h2>Остатки кодов</h2><p>Позиции с наименьшим запасом</p></div>{{ icon('inventory', 'heading-icon') }}</div>
+    {% if stock %}<ul class="stock-list">
+      {% for row in stock[:5] %}
+      <li><span class="stock-swatch swatch-{{ loop.index }}">{{ icon('ticket') }}</span><span class="stock-name">{{ row.name }}</span><strong>{{ number(row.available) }} <small>шт.</small></strong></li>
+      {% endfor %}
+    </ul>{% else %}<p class="empty">В каталоге пока нет сертификатов.</p>{% endif %}
+    <a class="text-link stock-link" href="/admin/inventory">Открыть склад</a>
+  </section>
+</div>
 {% endblock %}

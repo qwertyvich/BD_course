@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% from "forms.html" import token,pages,stock_filter %}{% from "ui.html" import money %}{% block title %}Каталог{% endblock %}
+{% extends "base.html" %}{% from "forms.html" import token,pages,stock_filter with context %}{% from "ui.html" import money %}{% block title %}Каталог{% endblock %}
 {% macro product_form(p=None) %}<form method="post" action="/admin/catalog/products" class="filters">{{ token(csrf_token) }}{% if p %}<input type="hidden" name="id" value="{{ p.id }}">{% endif %}
 <label class="field">Партнёр<select name="service_id">{% for s in services %}<option value="{{ s.id }}" {{ 'selected' if p and p.service_id==s.id }}>{{ s.name }}</option>{% endfor %}</select></label>
 <label class="field">Номинал, ₽<input type="number" name="nominal" step=".01" min=".01" value="{{ p.nominal if p }}" required></label>

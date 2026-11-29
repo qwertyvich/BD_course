@@ -1,7 +1,7 @@
-"""Клиент Flask выполняет обычные GET/POST и использует формы сайта."""
+"""Клиент FastAPI выполняет обычные GET/POST и использует формы сайта."""
 
 from html.parser import HTMLParser
-from io import BytesIO
+from fastapi.testclient import TestClient
 import os
 import secrets
 import unittest
@@ -32,8 +32,9 @@ class WebTests(unittest.TestCase):
         )
         from app.web import app
 
-        self.enterContext(patch.dict(app.config, {"TESTING": True}))
-        self.admin, self.buyer, self.another = (app.test_client() for _ in range(3))
+        self.admin, self.buyer, self.another = (
+            self.enterContext(TestClient(app, follow_redirects=False)) for _ in range(3)
+        )
         self.owner = self.enterContext(connect_owner(name))
         self.owner.autocommit = True
         self.password = secrets.token_urlsafe(16)
@@ -48,23 +49,28 @@ class WebTests(unittest.TestCase):
         page = client.get(form_page)
         self.assertEqual(200, page.status_code, form_page)
         parser = FormToken()
-        parser.feed(page.get_data(as_text=True))
+        parser.feed(page.text)
         self.assertIsNotNone(parser.token, "В форме отсутствует CSRF-токен: " + form_page)
-        return client.post(action, data={**fields, "csrf_token": parser.token})
+        file = fields.pop("file", None)
+        return client.post(
+            action,
+            data={**fields, "csrf_token": parser.token},
+            files={"file": file} if file else None,
+        )
 
     def login_admin(self):
         logged = self.submit(
             self.admin, "/login", "/login", email="admin@test.ru", password=self.password
         )
         self.assertEqual(302, logged.status_code)
-        self.assertEqual("/admin", self.admin.get("/").location)
+        self.assertEqual("/admin", self.admin.get("/").headers["location"])
         self.assertEqual(200, self.admin.get("/admin").status_code)
 
     def register_buyer(self, browser, email):
         signed = self.submit(
             browser, "/register", "/register", name="Мария", email=email, password=self.password
         )
-        self.assertEqual((302, "/shop"), (signed.status_code, signed.location))
+        self.assertEqual((302, "/shop"), (signed.status_code, signed.headers["location"]))
 
     def create_product(self):
         response = self.submit(
@@ -88,13 +94,13 @@ class WebTests(unittest.TestCase):
             "/admin/inventory",
             product_id=pid,
             label="Первая",
-            file=(BytesIO(content.encode()), "batch.csv"),
+            file=("batch.csv", content.encode(), "text/csv"),
         )
 
     def test_catalog_crud_filters_and_pagination(self):
         sid, pid, fields = self.create_product()
         original = self.admin.get("/admin/catalog?q=Ателье")
-        self.assertIn("Ателье", original.get_data(as_text=True))
+        self.assertIn("Ателье", original.text)
         fields["price"] = "890"
         self.assertEqual(
             302,
@@ -148,9 +154,9 @@ class WebTests(unittest.TestCase):
                            INSERT INTO products(service_id,nominal,price) SELECT id,100,100 FROM s"""
         )
         self.register_buyer(self.buyer, "first@test.ru")
-        first = self.buyer.get("/shop?sort=name").get_data(as_text=True)
-        second = self.buyer.get("/shop?sort=name&page=2").get_data(as_text=True)
-        filtered = self.buyer.get("/shop?q=Студия-10").get_data(as_text=True)
+        first = self.buyer.get("/shop?sort=name").text
+        second = self.buyer.get("/shop?sort=name&page=2").text
+        filtered = self.buyer.get("/shop?q=Студия-10").text
         self.assertIn("Студия-01", first)
         self.assertNotIn("Студия-16", first)
         self.assertIn("Студия-16", second)
@@ -168,8 +174,13 @@ class WebTests(unittest.TestCase):
         self.register_buyer(self.another, "other@test.ru")
         response = self.submit(self.buyer, "/shop", "/orders/new", **{f"qty_{pid}": "1"})
         self.assertEqual(302, response.status_code)
-        detail = response.location
-        self.assertNotIn("SHOP-100", self.buyer.get(detail).get_data(as_text=True))
+        overview = self.admin.get("/admin")
+        self.assertIn("Состояние склада", overview.text)
+        self.assertEqual(
+            {"available": 1, "reserved": 1, "sold": 0}, overview.context["inventory_mix"]
+        )
+        detail = response.headers["location"]
+        self.assertNotIn("SHOP-100", self.buyer.get(detail).text)
         self.assertEqual(404, self.another.get(detail).status_code)
         self.assertEqual(404, self.submit(self.another, "/orders", detail + "/cancel").status_code)
         self.assertEqual(403, self.buyer.get("/admin").status_code)
@@ -186,8 +197,12 @@ class WebTests(unittest.TestCase):
                 self.admin, admin_detail, admin_detail + "/confirm", amount="900"
             ).status_code,
         )
-        self.assertIn("SHOP-100", self.buyer.get(detail).get_data(as_text=True))
-        self.assertNotIn("SHOP-100", self.admin.get(admin_detail).get_data(as_text=True))
+        self.assertEqual(
+            {"available": 1, "reserved": 0, "sold": 1},
+            self.admin.get("/admin").context["inventory_mix"],
+        )
+        self.assertIn("SHOP-100", self.buyer.get(detail).text)
+        self.assertNotIn("SHOP-100", self.admin.get(admin_detail).text)
         self.assertEqual(404, self.another.get(detail).status_code)
         self.assertEqual(
             302, self.submit(self.admin, "/admin/reports", "/admin/reports/refresh").status_code
@@ -209,14 +224,16 @@ class WebTests(unittest.TestCase):
         ):
             with self.subTest(url=url):
                 self.assertEqual(200, self.admin.get(url).status_code)
-        second = self.submit(self.buyer, "/shop", "/orders/new", **{f"qty_{pid}": "1"}).location
+        second = self.submit(self.buyer, "/shop", "/orders/new", **{f"qty_{pid}": "1"}).headers[
+            "location"
+        ]
         self.assertEqual(302, self.submit(self.buyer, second, second + "/cancel").status_code)
         self.assertEqual(1, value(self.owner, "SELECT available FROM v_stock WHERE id=%s", (pid,)))
 
     def test_login_logout_and_missing_form_token(self):
         self.assertEqual(400, self.admin.post("/logout").status_code)
         self.assertEqual(302, self.submit(self.admin, "/admin", "/logout").status_code)
-        self.assertEqual("/login", self.admin.get("/admin").location)
+        self.assertEqual("/login", self.admin.get("/admin").headers["location"])
         bad = self.submit(
             self.admin, "/login", "/login", email="admin@test.ru", password="incorrect"
         )

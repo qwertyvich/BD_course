@@ -1,6 +1,97 @@
-{% extends "base.html" %}{% from "forms.html" import token,pages,stock_filter %}{% from "ui.html" import money,icon %}{% block title %}Витрина{% endblock %}{% block content %}
-<div class="page-head"><div><h1>Витрина сертификатов</h1><p>Выберите номиналы и количество. Резерв действует 30 минут.</p></div><a class="button secondary" href="/orders">Мои заказы</a></div>
-<div class="stack"><section class="panel">{{ stock_filter(q,sort) }}</section><form method="post" action="/orders/new" class="stack">{{ token(csrf_token) }}
-<div class="shop-grid">{% for p in records %}<article class="shop-card tone-{{ p.service_id % 4 }}"><div class="card-face"><span>{{ icon('brand') }} {{ p.name }}</span><strong>{{ money(p.nominal) }}</strong></div>
-<div class="card-body"><div><span class="subtle">Цена покупки</span><strong>{{ money(p.price) }}</strong></div><label class="field">Количество<input type="number" name="qty_{{ p.id }}" value="0" min="0" max="{{ [20,p.available]|min }}" {{ 'disabled' if not p.available }}></label></div><small>{{ 'Доступно: ' ~ p.available if p.available else 'Нет в наличии' }}</small></article>
-{% else %}<p class="empty">Подходящих номиналов нет.</p>{% endfor %}</div>{% if records %}<div class="actions"><button>Оформить заказ</button><span class="subtle">До 20 сертификатов за заказ</span></div>{% endif %}</form>{{ pages(pager) }}</div>{% endblock %}
+{% extends "base.html" %}
+{% from "forms.html" import token, stock_filter %}
+{% from "ui.html" import money, icon %}
+{% block title %}Витрина{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Витрина сертификатов</h1><p>Выберите номиналы и количество. Резерв действует 30 минут.</p></div>
+  <a class="button secondary" href="/orders">{{ icon('orders') }}Мои заказы</a>
+</div>
+<section class="panel shop-filters" aria-label="Поиск и сортировка">{{ stock_filter(q, sort) }}</section>
+<form method="post" action="/orders/new" class="stack purchase-form">
+  {{ token(csrf_token) }}
+  <div class="shop-grid">
+    {% for product in records %}
+    <article class="shop-card tone-{{ product.service_id % 6 }}">
+      <div class="card-face">
+        <div class="certificate-main">
+          <h2>{{ product.name }}</h2>
+          <strong>{{ money(product.nominal) }}</strong>
+        </div>
+        <div class="certificate-stub" aria-hidden="true">{{ icon('brand', 'brand-mark') }}<i></i></div>
+      </div>
+      <div class="card-body">
+        <div class="product-price"><span>Цена покупки</span><strong>{{ money(product.price) }}</strong></div>
+        <div class="quantity">
+          <label for="qty-{{ product.id }}">Количество</label>
+          <div class="stepper">
+            <button type="button" class="amount-step" data-change="-1" aria-label="Уменьшить количество: {{ product.name }}, {{ money(product.nominal) }}" hidden>−</button>
+            <input type="number" name="qty_{{ product.id }}" id="qty-{{ product.id }}" value="0" min="0" max="{{ [20,product.available]|min }}" step="1" inputmode="numeric" data-price-minor="{{ (product.price * 100)|int }}" {% if not product.available %}disabled{% endif %}>
+            <button type="button" class="amount-step" data-change="1" aria-label="Увеличить количество: {{ product.name }}, {{ money(product.nominal) }}" hidden>+</button>
+          </div>
+        </div>
+      </div>
+      <p class="product-stock{% if not product.available %} sold-out{% endif %}">{{ 'В наличии · ' ~ product.available ~ ' шт.' if product.available else 'Нет в наличии' }}</p>
+    </article>
+    {% else %}<p class="empty">Подходящих номиналов нет.</p>{% endfor %}
+  </div>
+  {% if records %}
+  <div class="basket">
+    <div class="basket-text"><span class="basket-icon">{{ icon('ticket') }}</span><div>
+      <h2>Ваш заказ</h2><span class="basket-count" aria-live="polite">До 20 сертификатов за заказ</span>
+    </div></div>
+    <div class="basket-actions"><output class="basket-total" aria-label="Стоимость заказа" hidden></output><button type="submit">Оформить заказ</button></div>
+  </div>
+  {% endif %}
+</form>
+{% if pager and (pager.number > 1 or pager.next) %}
+<nav class="pagination" aria-label="Страницы">
+  {% if pager.number > 1 %}<a class="button secondary" href="?q={{ q|urlencode }}&amp;sort={{ sort|urlencode }}&amp;page={{ pager.number-1 }}">Предыдущая</a>{% endif %}
+  <span>Страница {{ pager.number }}</span>
+  {% if pager.next %}<a class="button secondary" href="?q={{ q|urlencode }}&amp;sort={{ sort|urlencode }}&amp;page={{ pager.number+1 }}">Следующая</a>{% endif %}
+</nav>
+{% endif %}
+{% if records %}
+<script type="module">
+  const form = document.querySelector('.purchase-form');
+  const quantities = Array.from(form.querySelectorAll('input[data-price-minor]'));
+  const countLabel = form.querySelector('.basket-count');
+  const totalLabel = form.querySelector('.basket-total');
+  const checkout = form.querySelector('button[type="submit"]');
+  const currency = new Intl.NumberFormat('ru-RU', {style: 'currency', currency: 'RUB', minimumFractionDigits: 0, maximumFractionDigits: 2});
+  const limit = 20;
+
+  function updateBasket() {
+    let count = 0;
+    let cents = 0;
+    for (const input of quantities) {
+      const qty = Number.isInteger(input.valueAsNumber) ? Math.max(0, input.valueAsNumber) : 0;
+      count += qty;
+      cents += qty * Number(input.dataset.priceMinor);
+    }
+    countLabel.textContent = count > limit ? 'Превышен лимит в 20 сертификатов' : 'Выбрано ' + count + ' из ' + limit;
+    totalLabel.textContent = currency.format(cents / 100);
+    totalLabel.hidden = false;
+    checkout.disabled = !count || count > limit || !form.checkValidity();
+    for (const input of quantities) {
+      const [less, more] = input.parentElement.querySelectorAll('button');
+      less.disabled = input.disabled || !(input.valueAsNumber > 0);
+      more.disabled = input.disabled || input.valueAsNumber >= Number(input.max) || count >= limit;
+    }
+  }
+
+  form.querySelectorAll('button[data-change]').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const input = button.parentElement.querySelector('input');
+      if (button.dataset.change === '1') input.stepUp();
+      else input.stepDown();
+      updateBasket();
+    });
+  });
+  form.classList.add('has-steppers');
+  form.addEventListener('input', updateBasket);
+  updateBasket();
+</script>
+{% endif %}
+{% endblock %}

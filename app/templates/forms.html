@@ -1,7 +1,7 @@
 {% macro token(csrf_token) %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endmacro %}
 {% macro pages(pager) %}
 {% if pager and (pager.number>1 or pager.next) %}
-<nav class="pagination" aria-label="Страницы">{% if pager.number>1 %}<a class="button secondary" href="?{{ dict(request.args, page=pager.number-1)|urlencode }}">Предыдущая</a>{% endif %}<span>Страница {{ pager.number }}</span>{% if pager.next %}<a class="button secondary" href="?{{ dict(request.args, page=pager.number+1)|urlencode }}">Следующая</a>{% endif %}</nav>
+<nav class="pagination" aria-label="Страницы">{% if pager.number>1 %}<a class="button secondary" href="?{{ dict(request.query_params, page=pager.number-1)|urlencode }}">Предыдущая</a>{% endif %}<span>Страница {{ pager.number }}</span>{% if pager.next %}<a class="button secondary" href="?{{ dict(request.query_params, page=pager.number+1)|urlencode }}">Следующая</a>{% endif %}</nav>
 {% endif %}{% endmacro %}
 {% macro select_product(products) %}
 <select name="product_id" required>{% for p in products %}<option value="{{ p.id }}">{{ p.name }} · {{ p.nominal|display }} ₽</option>{% endfor %}</select>

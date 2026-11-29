@@ -1,69 +1,55 @@
-import hmac
+import logging
 import os
 import re
 from datetime import date, datetime
 from decimal import Decimal
 
 import psycopg
-from flask import Flask, abort, flash, g, get_flashed_messages, redirect, request, session
-from werkzeug.exceptions import HTTPException
+from fastapi import FastAPI, Depends, Request
+from fastapi.responses import HTMLResponse
+from starlette.exceptions import HTTPException
+from starlette.middleware.sessions import SessionMiddleware
+from starlette.staticfiles import StaticFiles
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from app import catalog, orders, reports
-from app.common import access, csrf, label, one, page, rows
-from app.db import query_file
-
-app = Flask(__name__)
-app.config.update(
-    SECRET_KEY=os.environ["SESSION_SECRET"],
-    MAX_CONTENT_LENGTH=256 * 1024,
-    SESSION_COOKIE_HTTPONLY=True,
-    SESSION_COOKIE_SAMESITE="Lax",
+from app.common import (
+    form_contract,
+    abort,
+    access,
+    check_form,
+    label,
+    one,
+    page,
+    redirect,
+    rows,
+    templates,
+    transaction,
 )
-for routes in (catalog.bp, orders.bp, reports.bp):
-    app.register_blueprint(routes)
+from app.db import ROOT, query_file
+
+app = FastAPI(
+    title="Тираж",
+    default_response_class=HTMLResponse,
+    dependencies=[Depends(check_form, scope="function"), Depends(transaction, scope="function")],
+)
+app.add_middleware(
+    SessionMiddleware, secret_key=os.environ["SESSION_SECRET"], same_site="lax", max_age=None
+)
+app.mount("/static", StaticFiles(directory=ROOT / "app/static"), name="static")
+for router in (catalog.router, orders.router, reports.router):
+    app.include_router(router)
 
 
-@app.before_request
-def identify():
-    g.user = None
-    if request.endpoint == "static":
-        return
-    if "uid" in session:
-        g.user = one("SELECT id,name,email,role FROM customers WHERE id=%s", (session["uid"],))
-    expected = session.get("csrf")
-    if request.method == "POST" and (
-        not expected
-        or not hmac.compare_digest(request.form.get("csrf_token", "").encode(), expected.encode())
-    ):
-        abort(400, "Форма устарела. Откройте страницу ещё раз.")
-
-
-@app.after_request
-def finish(response):
-    if "conn" in g:
-        if response.status_code < 400:
-            g.conn.commit()
-        else:
-            g.conn.rollback()
+@app.middleware("http")
+async def response_headers(request: Request, call_next):
+    response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
-    if request.endpoint != "static":
+    if not request.url.path.startswith("/static/"):
         response.headers["Cache-Control"] = "no-store"
     return response
 
 
-@app.teardown_request
-def disconnect(_error):
-    if "conn" in g:
-        g.conn.close()
-
-
-@app.context_processor
-def context():
-    return {"user": g.get("user"), "csrf_token": csrf(), "flashes": get_flashed_messages()}
-
-
-@app.template_filter("display")
 def display(value):
     if isinstance(value, datetime):
         return value.strftime("%d.%m.%Y %H:%M")
@@ -74,10 +60,11 @@ def display(value):
     return value
 
 
-@app.errorhandler(psycopg.Error)
-def database_error(exc):
-    if "conn" in g:
-        g.conn.rollback()
+templates.env.filters["display"] = display
+
+
+@app.exception_handler(psycopg.Error)
+def database_error(request: Request, exc):
     messages = {
         "23505": "Значение уже используется. Изменения отменены.",
         "23503": "Запись связана с другими данными. Операция отменена.",
@@ -87,93 +74,135 @@ def database_error(exc):
     }
     msg = exc.diag.message_primary if exc.sqlstate == "P0001" else messages.get(exc.sqlstate)
     if not msg:
-        app.logger.exception("Ошибка PostgreSQL")
-    return page("error.html", "", message=msg or "База данных временно недоступна."), (
-        409 if msg else 503
+        logging.exception("Ошибка PostgreSQL")
+    return page(
+        request,
+        "error.html",
+        "",
+        status_code=409 if msg else 503,
+        message=msg or "База данных временно недоступна.",
     )
 
 
-@app.errorhandler(HTTPException)
-def http_error(exc):
+@app.exception_handler(HTTPException)
+def http_error(request: Request, exc):
+    if exc.status_code == 302:
+        return redirect(exc.headers["Location"])
     fallback = {
         403: "Недостаточно прав для этого действия.",
         404: "Запись или страница не найдена.",
         413: "Файл слишком большой. Максимум 256 КиБ.",
     }
-    return page("error.html", "", message=fallback.get(exc.code, exc.description)), exc.code
+    return page(
+        request,
+        "error.html",
+        "",
+        status_code=exc.status_code,
+        message=fallback.get(exc.status_code, exc.detail),
+    )
 
 
 @app.get("/")
-def home():
+def home(request: Request):
     return redirect(
-        "/login" if not g.user else ("/admin" if g.user["role"] == "admin" else "/shop")
+        "/login"
+        if not request.state.user
+        else ("/admin" if request.state.user["role"] == "admin" else "/shop")
     )
 
 
-@app.route("/login", methods=["GET", "POST"])
-def login():
+@app.get("/login")
+@app.post(
+    "/login",
+    status_code=302,
+    openapi_extra=form_contract("email", "password", required=("email", "password")),
+)
+def login(request: Request):
     if request.method == "GET":
-        return page("login.html", "", register=False)
+        return page(request, "login.html", "", register=False)
     account = one(
-        "SELECT * FROM customers WHERE email=%s", (request.form.get("email", "").strip().lower(),)
+        request,
+        "SELECT * FROM customers WHERE email=%s",
+        (request.state.form.get("email", "").strip().lower(),),
     )
     if not account or not check_password_hash(
-        account["password_hash"], request.form.get("password", "")
+        account["password_hash"], request.state.form.get("password", "")
     ):
-        return page("login.html", "", register=False, problem="Проверьте почту и пароль."), 401
-    session.clear()
-    session["uid"] = account["id"]
+        return page(
+            request,
+            "login.html",
+            "",
+            register=False,
+            problem="Проверьте почту и пароль.",
+            status_code=401,
+        )
+    request.session.clear()
+    request.session["uid"] = account["id"]
     return redirect("/")
 
 
-@app.route("/register", methods=["GET", "POST"])
-def register():
+@app.get("/register")
+@app.post(
+    "/register",
+    status_code=302,
+    openapi_extra=form_contract(
+        "name", "email", "password", required=("name", "email", "password")
+    ),
+)
+def register(request: Request):
     if request.method == "GET":
-        return page("login.html", "", register=True)
-    password = request.form.get("password", "")
-    email = label(request.form.get("email"), 150).lower()
+        return page(request, "login.html", "", register=True)
+    password = request.state.form.get("password", "")
+    email = label(request.state.form.get("email"), 150).lower()
     if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email) or not 8 <= len(password) <= 128:
         abort(400, "Введите корректную почту и пароль длиной от 8 до 128 знаков.")
     buyer = one(
+        request,
         "SELECT register_buyer(%s,%s,%s) AS id",
-        (label(request.form.get("name"), 90), email, generate_password_hash(password)),
+        (label(request.state.form.get("name"), 90), email, generate_password_hash(password)),
     )
-    session.clear()
-    session["uid"] = buyer["id"]
+    request.session.clear()
+    request.session["uid"] = buyer["id"]
     return redirect("/shop")
 
 
-@app.post("/logout")
-def logout():
-    session.clear()
+@app.post("/logout", status_code=302, openapi_extra=form_contract())
+def logout(request: Request):
+    request.session.clear()
     return redirect("/login")
 
 
-@app.get("/admin")
-@access("admin")
-def dashboard():
-    days = rows(query_file("dynamics"))
+@app.get("/admin", dependencies=[Depends(access("admin"))])
+def dashboard(request: Request):
+    days = rows(request, query_file("dynamics"))
     # Метрики и график периода используют один снимок агрегата.
+    inventory_mix = one(
+        request,
+        "SELECT coalesce(sum(available),0) AS available, coalesce(sum(reserved),0) AS reserved, coalesce(sum(sold),0) AS sold FROM v_stock",
+    )
     metrics = {
         "revenue": sum(r["revenue"] for r in days),
         "paid": sum(r["paid"] for r in days),
-        "pending": one("SELECT count(*) AS n FROM orders WHERE status='pending'")["n"],
-        "available": one("SELECT coalesce(sum(available),0) AS n FROM v_stock")["n"],
+        "pending": one(request, "SELECT count(*) AS n FROM orders WHERE status='pending'")["n"],
+        "available": inventory_mix["available"],
     }
-    recent = rows("SELECT * FROM v_orders ORDER BY created_at DESC,id DESC LIMIT 6")
+    recent = rows(request, "SELECT * FROM v_orders ORDER BY created_at DESC,id DESC LIMIT 6")
     for r in recent:
         r["created_label"] = r["created_at"].strftime("%d.%m · %H:%M")
     stock = rows(
-        "SELECT name||' · '||trunc(nominal)::text||' ₽' AS name,available FROM v_stock WHERE active ORDER BY available,id LIMIT 4"
+        request,
+        "SELECT name||' · '||trunc(nominal)::text||' ₽' AS name,available FROM v_stock WHERE active ORDER BY available,id LIMIT 4",
     )
-    today = one("SELECT current_date AS d")["d"]
+    today = one(request, "SELECT current_date AS d")["d"]
     months = (
         "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
     )
     return page(
+        request,
         "dashboard.html",
         "dashboard",
         metrics=metrics,
+        inventory_mix=inventory_mix,
         recent=recent,
         stock=stock,
         today_label=f"{today.day} {months[today.month-1]} {today.year}",

@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% from "forms.html" import token,select_product,pages %}{% from "ui.html" import money %}{% block title %}Склад кодов{% endblock %}{% block content %}
+{% extends "base.html" %}{% from "forms.html" import token,select_product,pages with context %}{% from "ui.html" import money %}{% block title %}Склад кодов{% endblock %}{% block content %}
 <div class="page-head"><div><h1>Склад кодов</h1><p>Приёмка партий цифровых сертификатов</p></div></div><div class="stack">
 <section class="panel stack"><h2>Принять партию</h2><form method="post" enctype="multipart/form-data" class="filters">{{ token(csrf_token) }}
 <label class="field">Номинал{{ select_product(products) }}</label><label class="field">Название партии<input name="label" placeholder="Ноябрьская поставка" maxlength="100" required></label>
