@@ -1,4 +1,5 @@
 """Освобождение просроченных заказов небольшими порциями."""
+
 import logging
 import time
 import psycopg
@@ -7,7 +8,10 @@ from app.db import connect, query_file
 
 def expire_once():
     with connect() as conn:
-        rows = conn.execute(query_file("expired_orders"), {"as_of": conn.execute("SELECT clock_timestamp() AS t").fetchone()["t"]}).fetchall()
+        rows = conn.execute(
+            query_file("expired_orders"),
+            {"as_of": conn.execute("SELECT clock_timestamp() AS t").fetchone()["t"]},
+        ).fetchall()
     for row in rows:
         try:
             with connect() as conn:

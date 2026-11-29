@@ -1,4 +1,5 @@
 """Стенд для испытаний. Каждая база имеет случайное имя и живёт один тест."""
+
 from contextlib import contextmanager
 import uuid
 
@@ -37,7 +38,9 @@ def pay(conn, order, amount):
 
 
 def load_codes(conn, product, *tokens):
-    return value(conn, "SELECT import_codes(%s,'Контрольная партия',%s::text[])", (product, list(tokens)))
+    return value(
+        conn, "SELECT import_codes(%s,'Контрольная партия',%s::text[])", (product, list(tokens))
+    )
 
 
 def make_fixture(dbname):
@@ -48,8 +51,11 @@ def make_fixture(dbname):
         ]
         service = value(app, "INSERT INTO services(name) VALUES ('Книга') RETURNING id")
         products = [
-            value(app, "INSERT INTO products(service_id, nominal, price) VALUES (%s,%s,%s) RETURNING id",
-                  (service, nominal, nominal))
+            value(
+                app,
+                "INSERT INTO products(service_id, nominal, price) VALUES (%s,%s,%s) RETURNING id",
+                (service, nominal, nominal),
+            )
             for nominal in (100, 200, 300)
         ]
     return buyers, products

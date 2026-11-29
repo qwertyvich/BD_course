@@ -1,4 +1,5 @@
 """Compare three UI queries in a disposable PostgreSQL database."""
+
 import argparse
 import json
 import statistics
@@ -9,7 +10,6 @@ from uuid import uuid4
 from psycopg import sql
 
 from scripts.manage import connect_owner, migrate
-
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX_MIGRATION = ROOT / "sql" / "migrations" / "004_indexes.sql"
@@ -89,7 +89,15 @@ def run_benchmark(conn, row_count, repetitions):
         "'max_parallel_workers_per_gather', 'random_page_cost') ORDER BY name"
     ).fetchall()
     counts = {}
-    for table in ("customers", "orders", "items", "reservations", "payments", "issues", "audit_log"):
+    for table in (
+        "customers",
+        "orders",
+        "items",
+        "reservations",
+        "payments",
+        "issues",
+        "audit_log",
+    ):
         counts[table] = conn.execute(
             sql.SQL("SELECT count(*) AS n FROM {}").format(sql.Identifier(table))
         ).fetchone()["n"]
@@ -170,9 +178,11 @@ def report(stats):
     ]
     for key, title in QUERIES.items():
         base, indexed = runs["before"][key], runs["after"][key]
+
         def buffers(entry):
             root = entry["plan"]["Plan"]
             return f"{root['Shared Hit Blocks']} / {root['Shared Read Blocks']}"
+
         lines.append(
             f"| {title} | {indexed['rows']} | {base['median_ms']:.3f} | "
             f"{indexed['median_ms']:.3f} | {buffers(base)} | {buffers(indexed)} |"
@@ -182,65 +192,72 @@ def report(stats):
         outlines = []
         for phase in ("before", "after"):
             tree = runs[phase][key]["plan"]["Plan"]
-            outlines.append(" → ".join(
-                node["Node Type"] + (" (" + node["Index Name"] + ")" if "Index Name" in node else "")
-                for node in nodes(tree)
-            ))
+            outlines.append(
+                " → ".join(
+                    node["Node Type"]
+                    + (" (" + node["Index Name"] + ")" if "Index Name" in node else "")
+                    for node in nodes(tree)
+                )
+            )
         lines.append(f"- **{title}.** До индексирования — {outlines[0]}. После — {outlines[1]}.")
-    lines.extend([
-        "",
-        "Для истории клиента составной ключ сразу задаёт диапазон его покупок и нужный порядок по времени и идентификатору. "
-        "Чтение заканчивается после 25 строк. Частичный индекс очереди содержит только ожидающие заказы. "
-        "Внутри него граница срока отсекает будущие резервы. Ключ аудита позволяет перейти к событиям "
-        "конкретной сущности и прочесть их в порядке убывания номера, сохранив ограничение LIMIT.",
-        "",
-        "## Цена индексов и границы измерения",
-        "",
-        "| Индекс | Размер, байт |",
-        "| --- | ---: |",
-        *[f"| {name} | {size} |" for name, size in stats["index_bytes"].items()],
-        "",
-        "Добавление заказа изменяет дерево истории клиента. Ожидающий заказ требует также записи в частичном индексе. "
-        "При завершении ожидания старая версия записи этого индекса подлежит очистке VACUUM. "
-        "Каждая запись журнала увеличивает дерево аудита. Эти операции создают нагрузку на запись и WAL. "
-        "Размеры оценены через pg_relation_size. Запросы выполнены последовательно одним клиентским подключением. "
-        "Планировщик мог задействовать параллельные серверные процессы. Перед каждой серией запрос прогревался. "
-        "Поле read показывает загрузку в буферы PostgreSQL, в том числе из кеша операционной системы. "
-        "Абсолютное время зависит от машины, распределения данных и параллельной нагрузки.",
-        "",
-        "## Воспроизведение",
-        "",
-        "В корне настроенного проекта запустите PostgreSQL и соберите образ приложения по инструкции README. "
-        "Чтобы увидеть таблицу в терминале, выполните команду",
-        "",
-        "```sh",
-        "docker compose run --rm init python -m scripts.benchmark --rows 100000",
-        "```",
-        "",
-        "Для сохранения отчёта и сырых планов в новом каталоге на Mac выполните",
-        "",
-        "```sh",
-        "mkdir -p benchmark-result",
-        "bench_run=$(docker compose run -d init python -m scripts.benchmark --rows 100000 --output /tmp/measurement)",
-        'docker logs --follow "$bench_run"',
-        'docker cp "$bench_run:/tmp/measurement/." benchmark-result/',
-        'docker rm "$bench_run"',
-        "```",
-        "",
-        "Измерительная БД получает случайное имя и удаляется при выходе из эксперимента. "
-        "Параметр --rows меняет размер выборки, --repetitions задаёт количество повторов.",
-        "",
-        "Файл results.json содержит параметры запросов, настройки планировщика, все времена и шесть планов. "
-        "Порядок величин и выбор узлов можно перепроверить повторным запуском.",
-        "",
-    ])
+    lines.extend(
+        [
+            "",
+            "Для истории клиента составной ключ сразу задаёт диапазон его покупок и нужный порядок по времени и идентификатору. "
+            "Чтение заканчивается после 25 строк. Частичный индекс очереди содержит только ожидающие заказы. "
+            "Внутри него граница срока отсекает будущие резервы. Ключ аудита позволяет перейти к событиям "
+            "конкретной сущности и прочесть их в порядке убывания номера, сохранив ограничение LIMIT.",
+            "",
+            "## Цена индексов и границы измерения",
+            "",
+            "| Индекс | Размер, байт |",
+            "| --- | ---: |",
+            *[f"| {name} | {size} |" for name, size in stats["index_bytes"].items()],
+            "",
+            "Добавление заказа изменяет дерево истории клиента. Ожидающий заказ требует также записи в частичном индексе. "
+            "При завершении ожидания старая версия записи этого индекса подлежит очистке VACUUM. "
+            "Каждая запись журнала увеличивает дерево аудита. Эти операции создают нагрузку на запись и WAL. "
+            "Размеры оценены через pg_relation_size. Запросы выполнены последовательно одним клиентским подключением. "
+            "Планировщик мог задействовать параллельные серверные процессы. Перед каждой серией запрос прогревался. "
+            "Поле read показывает загрузку в буферы PostgreSQL, в том числе из кеша операционной системы. "
+            "Абсолютное время зависит от машины, распределения данных и параллельной нагрузки.",
+            "",
+            "## Воспроизведение",
+            "",
+            "В корне настроенного проекта запустите PostgreSQL и соберите образ приложения по инструкции README. "
+            "Чтобы увидеть таблицу в терминале, выполните команду",
+            "",
+            "```sh",
+            "docker compose run --rm init python -m scripts.benchmark --rows 100000",
+            "```",
+            "",
+            "Для сохранения отчёта и сырых планов в новом каталоге на Mac выполните",
+            "",
+            "```sh",
+            "mkdir -p benchmark-result",
+            "bench_run=$(docker compose run -d init python -m scripts.benchmark --rows 100000 --output /tmp/measurement)",
+            'docker logs --follow "$bench_run"',
+            'docker cp "$bench_run:/tmp/measurement/." benchmark-result/',
+            'docker rm "$bench_run"',
+            "```",
+            "",
+            "Измерительная БД получает случайное имя и удаляется при выходе из эксперимента. "
+            "Параметр --rows меняет размер выборки, --repetitions задаёт количество повторов.",
+            "",
+            "Файл results.json содержит параметры запросов, настройки планировщика, все времена и шесть планов. "
+            "Порядок величин и выбор узлов можно перепроверить повторным запуском.",
+            "",
+        ]
+    )
     return "\n".join(lines)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rows", type=int, default=100_000, help="Количество заказов, от 100000")
-    parser.add_argument("--repetitions", type=int, default=7, help="Число повторов каждой фазы, от 3")
+    parser.add_argument(
+        "--repetitions", type=int, default=7, help="Число повторов каждой фазы, от 3"
+    )
     parser.add_argument("--output", type=Path, help="Каталог для results.json и README.md")
     args = parser.parse_args()
     if args.rows < 100_000 or args.repetitions < 3:
