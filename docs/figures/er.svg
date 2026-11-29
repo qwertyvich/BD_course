@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="634" viewBox="0 0 760 634" role="img" aria-labelledby="title desc">
+  <title id="title">Связи десяти предметных таблиц</title>
+  <desc id="desc">Стрелки ведут от родительской записи к зависимой. Подписи рядом со стрелками указывают количество дочерних записей для одного родителя.</desc>
+  <defs>
+    <marker id="end" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" viewBox="0 0 10 10">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#536a63" />
+    </marker>
+  </defs>
+  <rect width="760" height="634" fill="white" />
+  <path d="M210 45 H278" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="244" y="36" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
+  <path d="M480 45 H548" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="514" y="36" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..1</text>
+  <path d="M379 103 V149" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="410" y="131" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">1..*</text>
+  <path d="M109 216 V295" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="139" y="268" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
+  <path d="M210 341 H244 V202 H278" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="245" y="188" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
+  <path d="M379 264 V295" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="409" y="287" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
+  <path d="M480 341 H548" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="514" y="332" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..1</text>
+  <path d="M109 386 V478" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="139" y="443" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
+  <path d="M210 521 H278" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="244" y="512" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
+  <path d="M379 478 V434" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="411" y="463" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
+  <rect x="8" y="12" width="202" height="67" fill="white" />
+  <rect x="8" y="12" width="202" height="34" fill="#e6efeb" />
+  <rect x="8" y="12" width="202" height="67" fill="none" stroke="#285347" stroke-width="1.7" />
+  <text x="19" y="36" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">customers</text>
+  <text x="18" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+  <text x="70" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">id</text>
+  <rect x="278" y="12" width="202" height="91" fill="white" />
+  <rect x="278" y="12" width="202" height="34" fill="#e6efeb" />
+  <rect x="278" y="12" width="202" height="91" fill="none" stroke="#285347" stroke-width="1.7" />
+  <text x="289" y="36" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">orders</text>
+  <text x="288" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+  <text x="340" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">id</text>
+  <text x="288" y="92" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+  <text x="340" y="92" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">customer_id</text>
+  <rect x="548" y="12" width="202" height="67" fill="white" />
+  <rect x="548" y="12" width="202" height="34" fill="#e6efeb" />
+  <rect x="548" y="12" width="202" height="67" fill="none" stroke="#285347" stroke-width="1.7" />
+  <text x="559" y="36" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">payments</text>
+  <text x="558" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK/FK</text>
+  <text x="610" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">order_id</text>
+  <rect x="8" y="149" width="202" height="67" fill="white" />
+  <rect x="8" y="149" width="202" height="34" fill="#e6efeb" />
+  <rect x="8" y="149" width="202" height="67" fill="none" stroke="#285347" stroke-width="1.7" />
+  <text x="19" y="173" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">services</text>
+  <text x="18" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+  <text x="70" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">id</text>
+  <rect x="278" y="149" width="202" height="115" fill="white" />
+  <rect x="278" y="149" width="202" height="34" fill="#e6efeb" />
+  <rect x="278" y="149" width="202" height="115" fill="none" stroke="#285347" stroke-width="1.7" />
+  <text x="289" y="173" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">items</text>
+  <text x="288" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+  <text x="340" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">id</text>
+  <text x="288" y="229" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+  <text x="340" y="229" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">order_id</text>
+  <text x="288" y="253" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+  <text x="340" y="253" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">product_id</text>
+  <rect x="8" y="295" width="202" height="91" fill="white" />
+  <rect x="8" y="295" width="202" height="34" fill="#e6efeb" />
+  <rect x="8" y="295" width="202" height="91" fill="none" stroke="#285347" stroke-width="1.7" />
+  <text x="19" y="319" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">products</text>
+  <text x="18" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+  <text x="70" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">id</text>
+  <text x="18" y="375" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+  <text x="70" y="375" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">service_id</text>
+  <rect x="278" y="295" width="202" height="139" fill="white" />
+  <rect x="278" y="295" width="202" height="34" fill="#e6efeb" />
+  <rect x="278" y="295" width="202" height="139" fill="none" stroke="#285347" stroke-width="1.7" />
+  <text x="289" y="319" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">reservations</text>
+  <text x="288" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+  <text x="340" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">id</text>
+  <text x="288" y="375" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+  <text x="340" y="375" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">item_id</text>
+  <text x="288" y="399" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+  <text x="340" y="399" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">code_id</text>
+  <text x="340" y="423" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">released_at</text>
+  <rect x="548" y="295" width="202" height="67" fill="white" />
+  <rect x="548" y="295" width="202" height="34" fill="#e6efeb" />
+  <rect x="548" y="295" width="202" height="67" fill="none" stroke="#285347" stroke-width="1.7" />
+  <text x="559" y="319" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">issues</text>
+  <text x="558" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK/FK</text>
+  <text x="610" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">reservation_id</text>
+  <rect x="8" y="478" width="202" height="91" fill="white" />
+  <rect x="8" y="478" width="202" height="34" fill="#e6efeb" />
+  <rect x="8" y="478" width="202" height="91" fill="none" stroke="#285347" stroke-width="1.7" />
+  <text x="19" y="502" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">batches</text>
+  <text x="18" y="534" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+  <text x="70" y="534" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">id</text>
+  <text x="18" y="558" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+  <text x="70" y="558" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">product_id</text>
+  <rect x="278" y="478" width="202" height="91" fill="white" />
+  <rect x="278" y="478" width="202" height="34" fill="#e6efeb" />
+  <rect x="278" y="478" width="202" height="91" fill="none" stroke="#285347" stroke-width="1.7" />
+  <text x="289" y="502" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">codes</text>
+  <text x="288" y="534" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+  <text x="340" y="534" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">id</text>
+  <text x="288" y="558" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+  <text x="340" y="558" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">batch_id</text>
+  <text x="8" y="602" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#40534e">PK — первичный ключ. FK — внешний ключ.</text>
+  <text x="8" y="626" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#40534e">Стрелка ведёт к дочерней таблице. Кратность указана для одного родителя.</text>
+</svg>

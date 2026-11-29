@@ -1,0 +1,11 @@
+{% macro token(csrf_token) %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endmacro %}
+{% macro pages(pager) %}
+{% if pager and (pager.number>1 or pager.next) %}
+<nav class="pagination" aria-label="Страницы">{% if pager.number>1 %}<a class="button secondary" href="?{{ dict(request.args, page=pager.number-1)|urlencode }}">Предыдущая</a>{% endif %}<span>Страница {{ pager.number }}</span>{% if pager.next %}<a class="button secondary" href="?{{ dict(request.args, page=pager.number+1)|urlencode }}">Следующая</a>{% endif %}</nav>
+{% endif %}{% endmacro %}
+{% macro select_product(products) %}
+<select name="product_id" required>{% for p in products %}<option value="{{ p.id }}">{{ p.name }} · {{ p.nominal|display }} ₽</option>{% endfor %}</select>
+{% endmacro %}
+{% macro stock_filter(q,sort) %}
+<form class="filters" method="get"><label class="field">Партнёр<input name="q" value="{{ q }}" placeholder="Название партнёра"></label><label class="field">Сортировка<select name="sort">{% for k,t in [('name','По названию'),('price','По цене'),('stock','По остатку')] %}<option value="{{ k }}" {{ 'selected' if k==sort }}>{{ t }}</option>{% endfor %}</select></label><button class="secondary">Применить</button></form>
+{% endmacro %}

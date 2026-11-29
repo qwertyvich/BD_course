@@ -1,0 +1,47 @@
+name: tirazh
+x-client: &client
+  PGHOST: db
+  PGDATABASE: store
+  PGUSER: store_app
+  PGPASSWORD: ${APP_DB_PASSWORD:?run python3 scripts/setup.py}
+  PGTZ: Europe/Moscow
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: store
+      POSTGRES_PASSWORD: ${OWNER_PASSWORD:?run setup}
+      TZ: Europe/Moscow
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d store"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  init:
+    build: .
+    environment:
+      <<: *client
+      OWNER_PASSWORD: ${OWNER_PASSWORD}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?run setup}
+      BUYER_PASSWORD: ${BUYER_PASSWORD:?run setup}
+    command: ["python","-m","scripts.manage","init"]
+    depends_on:
+      db: {condition: service_healthy}
+  web:
+    build: .
+    environment:
+      <<: *client
+      SESSION_SECRET: ${SESSION_SECRET:?run setup}
+    ports: ["127.0.0.1:${PORT:-8000}:8000"]
+    depends_on:
+      init: {condition: service_completed_successfully}
+  expiry:
+    build: .
+    command: ["python","-m","scripts.expiry"]
+    environment: *client
+    depends_on:
+      init: {condition: service_completed_successfully}
+volumes:
+  pgdata: {}

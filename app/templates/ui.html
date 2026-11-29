@@ -1,0 +1,21 @@
+{% macro icon(name, extra='') -%}
+<svg class="icon {{ extra }}" focusable="false" aria-hidden="true"><use href="/static/icons.svg#{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro number(value) -%}
+  {%- set v = value|float -%}
+  {{- ('{:,.0f}'.format(v) if v == v|int else '{:,.2f}'.format(v)).replace(',', ' ').replace('.', ',') -}}
+{%- endmacro %}
+
+{% macro money(value) -%}
+{{ number(value) }} ₽
+{%- endmacro %}
+
+{% macro badge(status) -%}
+  {% set labels = {'pending':'В резерве','paid':'Выдан','cancelled':'Отменён','expired':'Истёк'} %}
+  <span class="badge status-{{ status }}">{{ labels.get(status, status) }}</span>
+{%- endmacro %}
+
+{% macro brand() -%}
+<span class="brand">{{ icon('brand', 'brand-mark') }}<span>Тираж</span></span>
+{%- endmacro %}
