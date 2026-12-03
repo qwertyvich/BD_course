@@ -180,7 +180,7 @@ def build(pages,output,page_numbers=None,front=True,page_count=None):
         for block in page['blocks']:
             if block['kind']=='h' and block['level']==2:
                 name=f'section_{n}';bookmarks[block['text']]=(n,name);entries.append((block['text'],2,name));n+=1
-    # Реферат перед содержанием; два листа содержания не забирают основной текст.
+    # Реферат и одно содержание входят в общий предел сдаваемого документа.
     first=page_list.pop(0)
     h=heading(doc,first['title'],bookmark=bookmarks.get(first['title']))
     h.paragraph_format.page_break_before=True
@@ -188,8 +188,7 @@ def build(pages,output,page_numbers=None,front=True,page_count=None):
         block=dict(b)
         if block['kind']=='p':block['text']=block['text'].replace('{PAGE_COUNT}',str(page_count or '—'))
         render_block(doc,block)
-    midpoint=(len(entries)+1)//2
-    for subset in [entries[:midpoint],entries[midpoint:]]:
+    for subset in [entries]:
         if subset:
             start=len(doc.paragraphs)
             toc_page(doc,subset,numbering)

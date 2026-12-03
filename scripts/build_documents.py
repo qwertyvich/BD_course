@@ -32,25 +32,21 @@ def convert(soffice, source, target, profile):
 
 def inspect(pdf,pages):
     import fitz
-    d=fitz.open(pdf);numbers={};problems=[];texts=[]
+    d=fitz.open(pdf);numbers={};problems=[]
     for index,page in enumerate(d):
-        # Сначала верхние блоки: номер в нижнем колонтитуле не мешает поиску.
+        # Проверяем границы текста отдельно от нижнего колонтитула.
         blocks=sorted(page.get_text('blocks'),key=lambda b:(round(b[1]/10),b[0]))
-        body=normalize(' '.join(b[4] for b in blocks if b[1]<730))
-        texts.append(body)
         for b in blocks:
             if b[1]<40 or (b[3]>793 and not b[1]>790):
                 problems.append({'page':index+1,'type':'out_of_body','text':b[4][:100]})
+    outlines={normalize(title):number for level,title,number in d.get_toc()}
     for page in pages:
         title=normalize(page['title'])
-        for i,body in enumerate(texts):
-            if (i==1 or i>=4) and body.startswith(title):
-                numbers[page['title']]=i+1;break
+        if title in outlines:numbers[page['title']]=outlines[title]
         for b in page['blocks']:
             if b['kind']=='h':
-                for i,body in enumerate(texts):
-                    if i>=4 and normalize(b['text']) in body:
-                        numbers[b['text']]=i+1;break
+                if normalize(b['text']) in outlines:
+                    numbers[b['text']]=outlines[normalize(b['text'])]
     missing=[p['title'] for p in pages if p['title'] not in numbers]
     main_start=numbers.get('ВВЕДЕНИЕ',0);main_end=numbers.get('СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ',0)-1
     return {'pages':len(d),'main_start':main_start,'main_end':main_end,'main_pages':main_end-main_start+1,
@@ -73,7 +69,7 @@ def main():
         if candidate.exists():args.soffice=str(candidate)
         else:parser.error('DOCX создан. Для PDF задайте --soffice или используйте --docx-only.')
     # Рендер вне репозитория: профиль и временные результаты не публикуются.
-    with tempfile.TemporaryDirectory(prefix='tirazh-docs-') as tmp:
+    with tempfile.TemporaryDirectory(prefix='fikus-docs-') as tmp:
         tmp=Path(tmp);profile=tmp/'profile'
         pdf=convert(args.soffice,source,tmp,profile)
         first=inspect(pdf,pages)
@@ -86,8 +82,8 @@ def main():
     final['source']='docs/source/note_content.py';final['renderer']='LibreOffice'
     report_path.write_text(json.dumps(final,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({k:v for k,v in final.items() if k!='page_numbers'},ensure_ascii=False,indent=2))
-    if final['main_pages']>20 or final['missing_headings']:
-        sys.exit('Записка требует исправления пагинации: основной текст ≤20 страниц.')
+    if final['pages']>20 or final['missing_headings'] or final['layout_issues']:
+        sys.exit('Записка требует исправления: весь документ должен занимать не более 20 страниц, все заголовки и поля должны быть корректны.')
 
 
 if __name__=='__main__':main()
