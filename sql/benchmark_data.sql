@@ -1,5 +1,5 @@
 -- Изолированная БД. Таблица fixture уже содержит одну строку на заказ.
-INSERT INTO services (id, name) VALUES (1, 'Бумага'), (2, 'Экран'), (3, 'Поездка');
+INSERT INTO services (id, name) VALUES (1, 'Apple'), (2, 'Steam'), (3, 'Xbox');
 INSERT INTO products (id, service_id, nominal, price)
 SELECT i, i, i * 1000, i * 950 FROM generate_series(1, 3) i;
 INSERT INTO batches (id, product_id, label, received_at)

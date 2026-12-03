@@ -4,6 +4,6 @@ WITH totals AS (
 ), ranked AS (
  SELECT *,dense_rank() OVER(ORDER BY revenue DESC) AS position,
  round(100*revenue/sum(revenue) OVER(),2) AS share FROM totals
-) SELECT r.position,s.name,k.nominal,r.units,r.revenue,r.share
+) SELECT r.position,s.name,k.nominal,k.currency,k.region,r.units,r.revenue,r.share
 FROM ranked r JOIN products k ON k.id=r.product_id JOIN services s ON s.id=k.service_id
-ORDER BY r.position,s.name,k.nominal;
+ORDER BY r.position,s.name,k.nominal,k.currency,k.region,k.id;

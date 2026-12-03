@@ -52,7 +52,7 @@ def measure(conn, query, params, repetitions):
 
 def populate(conn, row_count):
     # A fixed logical clock makes the expiry queue reproducible on any date.
-    as_of = datetime(2026, 11, 29, 12, tzinfo=timezone.utc)
+    as_of = datetime(2026, 12, 4, 9, tzinfo=timezone.utc)
     conn.execute(
         """
         CREATE TEMP TABLE fixture ON COMMIT DROP AS
@@ -154,7 +154,7 @@ def report(stats):
         "В генераторе один заказ содержит один сертификат. На каждый заказ создаются позиция и резерв, "
         "оплаченным заказам соответствуют платёж и выдача. Триггеры формируют журнал при загрузке. "
         "Модельная очередь включает 180 последних заказов в ожидании, часть из них уже достигла срока. "
-        "Срез зафиксирован на 29 ноября 2026 г., 12:00 UTC. Это делает состав очереди независимым от часов компьютера.",
+        "Срез зафиксирован на 4 декабря 2026 г., 09:00 UTC. Это делает состав очереди независимым от часов компьютера.",
         "",
         "Количество записей по таблицам",
         "",
@@ -263,7 +263,7 @@ def main():
     if args.rows < 100_000 or args.repetitions < 3:
         parser.error("Нужно не менее 100000 заказов и 3 повторов")
 
-    dbname = "tirazh_bench_" + uuid4().hex[:16]
+    dbname = "fikus_bench_" + uuid4().hex[:16]
     with connect_owner("postgres") as admin:
         admin.autocommit = True
         admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(dbname)))

@@ -1,6 +1,28 @@
-{% extends "base.html" %}{% from "forms.html" import token,select_product,pages with context %}{% from "ui.html" import money %}{% block title %}Склад кодов{% endblock %}{% block content %}
-<div class="page-head"><div><h1>Склад кодов</h1><p>Приёмка партий цифровых сертификатов</p></div></div><div class="stack">
-<section class="panel stack"><h2>Принять партию</h2><form method="post" enctype="multipart/form-data" class="filters">{{ token(csrf_token) }}
-<label class="field">Номинал{{ select_product(products) }}</label><label class="field">Название партии<input name="label" placeholder="Ноябрьская поставка" maxlength="100" required></label>
-<label class="field">Файл CSV<input type="file" name="file" accept=".csv,text/csv" required></label><button>Загрузить</button></form><small>UTF-8, один столбец code, до 2000 строк. При ошибке вся партия отклоняется.</small></section>
-<section class="panel stack"><h2>Принятые партии</h2><form class="filters"><label class="field">Номинал<select name="product"><option value="">Все номиналы</option>{% for p in products %}<option value="{{ p.id }}" {{ 'selected' if pid==p.id|string }}>{{ p.name }} · {{ money(p.nominal) }}</option>{% endfor %}</select></label><button class="secondary">Применить</button></form><div class="table-wrap"><table><thead><tr><th>Партия</th><th>Партнёр</th><th>Номинал</th><th>Принято</th><th>Кодов</th></tr></thead><tbody>{% for r in records %}<tr><td>{{ r.label }} · № {{ r.id }}</td><td>{{ r.name }}</td><td>{{ money(r.nominal) }}</td><td>{{ r.received_at|display }}</td><td>{{ r.quantity }}</td></tr>{% else %}<tr><td colspan="5">Поставок ещё не было.</td></tr>{% endfor %}</tbody></table></div>{{ pages(pager) }}</section></div>{% endblock %}
+{% extends "base.html" %}
+{% from "forms.html" import token, select_product, pages with context %}
+{% from "ui.html" import money, icon %}
+{% block title %}Склад кодов{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Склад кодов</h1><p>Приёмка партий цифровых сертификатов</p></div><a class="button secondary" href="/admin/reports?report=stock">{{ icon('reports') }}Остатки по номиналам</a></div>
+<div class="stack">
+  <section class="panel stack">
+    <div class="panel-heading"><h2>Принять партию</h2><a class="text-link" download href="/static/codes-example.csv">Скачать образец CSV</a></div>
+    {% if products %}
+    <form method="post" enctype="multipart/form-data" class="filters">{{ token(csrf_token) }}
+      <label class="field">Номинал{{ select_product(products) }}</label>
+      <label class="field">Название партии<input name="label" placeholder="Ноябрьская поставка" maxlength="100" required></label>
+      <label class="field">Файл CSV<input type="file" name="file" accept=".csv,text/csv" required></label><button>Загрузить партию</button>
+    </form>
+    <p class="import-help">UTF-8, один столбец code, от 1 до 2000 кодов. При ошибке вся партия отклоняется.</p>
+    {% else %}<p class="empty">Для приёмки партии <a href="/admin/catalog#new-product">добавьте номинал в каталог</a>.</p>{% endif %}
+  </section>
+  <section class="panel stack">
+    <h2>Принятые партии</h2>
+    <form class="filters"><label class="field">Номинал<select name="product"><option value="">Все номиналы</option>{% for p in products %}<option value="{{ p.id }}" {{ 'selected' if pid==p.id|string }}>{{ p.name }} · {{ p.nominal|display }} {{ p.currency }} · {{ p.region }}</option>{% endfor %}</select></label><button class="secondary">Применить</button></form>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Партия</th><th scope="col">Партнёр</th><th scope="col">Номинал</th><th scope="col">Принято, МСК</th><th scope="col" class="align-right">Кодов</th></tr></thead>
+      <tbody>{% for r in records %}<tr><td>{{ r.label }}<small class="subtle">№ {{ r.id }}</small></td><td>{{ r.name }}</td><td class="nowrap tabular">{{ r.nominal|display }} {{ r.currency }}<small class="subtle">{{ r.region }}</small></td><td class="nowrap">{{ r.received_at|display }}</td><td class="align-right tabular">{{ r.quantity }}</td></tr>{% else %}<tr><td colspan="5" class="empty">Поставок по вашему запросу нет.</td></tr>{% endfor %}</tbody>
+    </table></div>{{ pages(pager) }}
+  </section>
+</div>
+{% endblock %}

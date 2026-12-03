@@ -11,7 +11,7 @@ from scripts.manage import connect_owner, migrate
 
 @contextmanager
 def temporary_database(*, migrated=True):
-    name = "tirazh_test_" + uuid.uuid4().hex
+    name = "fikus_test_" + uuid.uuid4().hex
     with connect_owner("postgres") as manager:
         manager.autocommit = True
         ident = sql.Identifier(name)

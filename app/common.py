@@ -1,6 +1,7 @@
 from decimal import Decimal, InvalidOperation
 import secrets
 import hmac
+import hashlib
 
 from fastapi import Request, HTTPException
 from fastapi.responses import RedirectResponse
@@ -9,7 +10,12 @@ from starlette.formparsers import FormParser, MultiPartParser, MultiPartExceptio
 from app.db import ROOT, connect
 
 templates = Jinja2Templates(directory=ROOT / "app/templates")
-MAX_BODY = 256 * 1024
+MAX_BODY = 3 * 1024 * 1024
+GUEST_COOKIE = "fikus_guest"
+
+
+def guest_digest(token):
+    return hashlib.sha256(token.encode()).hexdigest()
 
 
 def abort(status, message=None):
@@ -69,13 +75,27 @@ def transaction(request: Request):
     # Контекст psycopg фиксирует изменения при успехе и откатывает при исключении.
     with connect() as conn:
         request.state.conn = conn
+        conn.execute("SET LOCAL lock_timeout = '5s'")
         uid = request.session.get("uid")
-        conn.execute("SELECT set_config('store.actor',%s,true)", (str(uid or "guest"),))
         request.state.user = (
             one(request, "SELECT id,name,email,role FROM customers WHERE id=%s", (uid,))
             if uid
             else None
         )
+        guest_token = request.cookies.get(GUEST_COOKIE, "")
+        request.state.guest = (
+            one(
+                request,
+                "SELECT id,name,role,guest_expires_at FROM customers WHERE guest_key_hash=%s AND guest_expires_at>clock_timestamp()",
+                (guest_digest(guest_token),),
+            )
+            if len(guest_token) == 43
+            else None
+        )
+        actor = str(uid) if request.state.user else (
+            f"guest:{request.state.guest['id']}" if request.state.guest else "guest"
+        )
+        conn.execute("SELECT set_config('store.actor',%s,true)", (actor,))
         yield
 
 
@@ -87,10 +107,12 @@ def rows(request, statement, args=None):
     return request.state.conn.execute(statement, args).fetchall()
 
 
-def access(role=None):
+def access(role=None, allow_guest=False):
     def check(request: Request):
         user = request.state.user
         if not user:
+            if allow_guest:
+                return
             raise HTTPException(302, headers={"Location": "/login"})
         if role and user["role"] != role:
             abort(403)
@@ -112,6 +134,9 @@ def page(request, template, active, status_code=200, **values):
         context={
             "active": active,
             "user": getattr(request.state, "user", None),
+            "guest_customer": getattr(request.state, "guest", None),
+            "admin": bool(getattr(request.state, "user", None) and request.state.user["role"] == "admin"),
+            "cart_count": sum(request.session.get("cart", {}).values()),
             "csrf_token": request.session["csrf"],
             "flashes": request.session.pop("messages", []),
             **values,
@@ -157,10 +182,18 @@ def paginate(request, statement, params, per_page=15):
     return records[:per_page], {"number": page_no, "next": len(records) > per_page}
 
 
+def customer_ids(request):
+    """Заказы аккаунта и гостя из этого браузера доступны независимо от входа."""
+    user = request.state.user
+    guest = request.state.guest
+    return [c["id"] for c in (user, guest) if c and c["role"] == "buyer"]
+
+
 def order_or_404(request, oid):
     order = one(request, "SELECT * FROM v_orders WHERE id=%s", (oid,))
+    admin = request.state.user and request.state.user["role"] == "admin"
     if not order or (
-        request.state.user["role"] != "admin" and order["customer_id"] != request.state.user["id"]
+        not admin and order["customer_id"] not in customer_ids(request)
     ):
         abort(404)
     return order

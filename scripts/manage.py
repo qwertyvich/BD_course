@@ -47,10 +47,10 @@ def seed(conn):
             "INSERT INTO customers(name,email,password_hash,role) VALUES (%s,%s,%s,'admin'),(%s,%s,%s,'buyer')",
             (
                 "Руслан Салихов",
-                "admin@tirazh.test",
+                "admin@fikus.test",
                 generate_password_hash(os.environ["ADMIN_PASSWORD"]),
                 "Анна Миронова",
-                "buyer@tirazh.test",
+                "buyer@fikus.test",
                 generate_password_hash(os.environ["BUYER_PASSWORD"]),
             ),
         )

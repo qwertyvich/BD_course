@@ -1,1 +1,2 @@
-SELECT name,nominal,available,reserved,sold FROM v_stock ORDER BY available,name,nominal;
+SELECT name,nominal,currency,region,available,reserved,sold
+FROM v_stock ORDER BY available,name,nominal,currency,region,id;

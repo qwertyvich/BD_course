@@ -16,5 +16,5 @@ if not target.exists():
         ):
             f.write(f"{key}={secrets.token_urlsafe(28)}\n")
 print(
-    "Пароли для admin@tirazh.test и buyer@tirazh.test находятся в .env (ADMIN_PASSWORD и BUYER_PASSWORD)."
+    "Пароли для admin@fikus.test и buyer@fikus.test находятся в .env (ADMIN_PASSWORD и BUYER_PASSWORD)."
 )

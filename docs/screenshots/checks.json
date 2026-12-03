@@ -1,0 +1,366 @@
+{
+  "pages": [
+    {
+      "role": "admin",
+      "path": "/admin",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/catalog",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/inventory",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/cards",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/orders",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/topups",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/reports?report=ranking",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/audit",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/catalog",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/inventory",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/cards",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/orders",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/topups",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/reports?report=ranking",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/audit",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/catalog",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/inventory",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/cards",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/orders",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/topups",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/reports?report=ranking",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "admin",
+      "path": "/admin/audit",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "buyer",
+      "path": "/shop",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "buyer",
+      "path": "/cart",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "buyer",
+      "path": "/orders",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "buyer",
+      "path": "/balance",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "buyer",
+      "path": "/orders/280",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "buyer",
+      "path": "/shop",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "buyer",
+      "path": "/cart",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "buyer",
+      "path": "/orders",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "buyer",
+      "path": "/balance",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "buyer",
+      "path": "/orders/280",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "buyer",
+      "path": "/shop",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "buyer",
+      "path": "/cart",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "buyer",
+      "path": "/orders",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "buyer",
+      "path": "/balance",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "buyer",
+      "path": "/orders/280",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "guest",
+      "path": "/shop",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "guest",
+      "path": "/cart",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "guest",
+      "path": "/orders",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "guest",
+      "path": "/orders/279",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "guest",
+      "path": "/shop",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "guest",
+      "path": "/cart",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "guest",
+      "path": "/orders",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "guest",
+      "path": "/orders/279",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "guest",
+      "path": "/shop",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "guest",
+      "path": "/cart",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "guest",
+      "path": "/orders",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "role": "guest",
+      "path": "/orders/279",
+      "width": 320,
+      "status": 200,
+      "overflow": false
+    }
+  ],
+  "console_errors": [],
+  "guest_issuance": true,
+  "wallet_issuance": true,
+  "foreign_order_status": 404,
+  "isolated_database": true
+}

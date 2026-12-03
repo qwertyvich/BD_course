@@ -333,3 +333,22 @@ class ConcurrencyTests(unittest.TestCase):
 
     def test_last_code_first_rolls_back(self):
         self.race(commit_winner=False)
+
+    def test_lock_timeout_rolls_back_and_connection_can_retry(self):
+        """Долгое ожидание даёт 55P03; после отката можно выполнить новую покупку."""
+        with temporary_database() as name:
+            buyers, products = make_fixture(name)
+            with connect(name) as first, connect(name) as second:
+                load_codes(first, products[0], "TIMEOUT-CODE")
+                first.commit()
+                place(first, buyers[0], [products[0]])
+                second.execute("SET LOCAL lock_timeout = '100ms'")
+                with self.assertRaises(errors.LockNotAvailable) as caught:
+                    place(second, buyers[1], [products[0]])
+                self.assertEqual("55P03", caught.exception.sqlstate)
+                second.rollback()
+                first.rollback()
+                oid = place(second, buyers[1], [products[0]])
+                second.commit()
+                self.assertEqual(1, value(first, "SELECT count(*) FROM orders"))
+                self.assertEqual(buyers[1], value(first, "SELECT customer_id FROM orders WHERE id=%s", (oid,)))

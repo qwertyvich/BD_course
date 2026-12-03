@@ -1,21 +1,6 @@
-{% macro icon(name, extra='') -%}
-<svg class="icon {{ extra }}" focusable="false" aria-hidden="true"><use href="/static/icons.svg#{{ name }}"></use></svg>
-{%- endmacro %}
-
-{% macro number(value) -%}
-  {%- set v = value|float -%}
-  {{- ('{:,.0f}'.format(v) if v == v|int else '{:,.2f}'.format(v)).replace(',', ' ').replace('.', ',') -}}
-{%- endmacro %}
-
-{% macro money(value) -%}
-{{ number(value) }} ₽
-{%- endmacro %}
-
-{% macro badge(status) -%}
-  {% set labels = {'pending':'В резерве','paid':'Выдан','cancelled':'Отменён','expired':'Истёк'} %}
-  <span class="badge status-{{ status }}">{{ labels.get(status, status) }}</span>
-{%- endmacro %}
-
-{% macro brand() -%}
-<span class="brand">{{ icon('brand', 'brand-mark') }}<span>Тираж</span></span>
-{%- endmacro %}
+{% macro icon(name, extra='') -%}<svg class="icon {{ extra }}" focusable="false" aria-hidden="true"><use href="/static/icons.svg#{{ name }}"></use></svg>{%- endmacro %}
+{% macro number(value) -%}{{ value|display }}{%- endmacro %}
+{% macro money(value) -%}{{ value|display }} ₽{%- endmacro %}
+{% macro badge(status,submitted=false) -%}{% set labels={'pending':'На проверке' if submitted else 'Ожидает оплаты','paid':'Выдан','cancelled':'Отменён','expired':'Срок истёк','submitted':'На проверке','confirmed':'Зачислено','rejected':'Отклонено'} %}<span class="badge status-{{ 'submitted' if submitted else status }}">{{ labels.get(status,status) }}</span>{%- endmacro %}
+{% macro cover(p,large=false) -%}{% set themes={'Apple':'apple','PlayStation':'playstation','Xbox':'xbox','Steam':'steam','Roblox':'roblox','Netflix':'netflix'} %}<div class="card-cover cover-{{ themes.get(p.name,'generic') }} {{ 'cover-large' if large }}">{% if p.has_image %}<img src="/product-images/{{ p.id }}" alt="{{ p.title or p.name }}" loading="lazy">{% else %}<span class="cover-brand">{{ p.name }}</span><span class="cover-gift">{{ icon('ticket') }}</span><strong>{{ p.nominal|display }}<small>{{ p.currency }}</small></strong><span class="cover-label">GIFT CARD</span>{% endif %}</div>{%- endmacro %}
+{% macro requisites(card,total) -%}<section class="requisites panel stack"><div class="panel-heading"><h2>Перевод на карту</h2>{{ icon('paid') }}</div><p class="muted">{{ card.bank }} · {{ card.recipient }}</p><div class="card-number"><code id="card-number">{{ card.number|card_number }}</code><button type="button" class="icon-button" data-copy="card-number" aria-label="Скопировать номер карты">{{ icon('copy') }}</button></div><div class="sum-line"><span>Сумма перевода</span><strong>{{ money(total) }}</strong></div><p class="fine-print">{{ card.label }}</p></section>{%- endmacro %}

@@ -1,76 +1,17 @@
-{% from "ui.html" import icon, brand %}
-{% set admin_nav = [
-  ('dashboard', 'Обзор', '/admin', 'dashboard'), ('orders', 'Заказы', '/admin/orders', 'orders'),
-  ('inventory', 'Склад кодов', '/admin/inventory', 'inventory'), ('catalog', 'Каталог', '/admin/catalog', 'catalog'),
-  ('reports', 'Отчёты', '/admin/reports', 'reports'), ('audit', 'Журнал аудита', '/admin/audit', 'audit')] %}
-{% set buyer_nav = [('shop', 'Витрина', '/shop', 'shop'), ('my-orders', 'Мои заказы', '/orders', 'orders')] %}
-{% set is_admin = user and user.role == 'admin' %}
-{% set nav_items = admin_nav if is_admin else buyer_nav %}
-{% set area_name = 'Администрирование' if is_admin else 'Личный кабинет' %}
-{% macro navigation() %}
-<nav class="navigation" aria-label="Основная навигация">
-  {% for key, label, url, glyph in nav_items %}
-  {% if is_admin and loop.index == 5 %}<div class="nav-divider"></div>{% endif %}
-  <a href="{{ url }}" {% if active == key %}class="current" aria-current="page"{% endif %}>{{ icon(glyph) }}<span>{{ label }}</span></a>
-  {% endfor %}
-</nav>
-{% endmacro %}
-{% macro signout() %}
-<form action="/logout" method="post" class="logout"><input name="csrf_token" type="hidden" value="{{ csrf_token }}"><button type="submit" class="icon-button" aria-label="Выйти" title="Выйти">{{ icon('logout') }}</button></form>
-{% endmacro %}
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#153a34">
-  <title>{% block title %}Управление сертификатами{% endblock %} · Тираж</title>
-  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/style.css">
-</head>
-<body class="{{ 'workspace' if user else 'guest' }}">
-<a href="#content" class="skip">К содержимому</a>
-{% if user %}
-  <aside class="sidebar">
-    <a class="brand-link" href="{{ nav_items[0][2] }}" aria-label="Тираж, главная">{{ brand() }}</a>
-    <p class="side-context">{{ area_name }}</p>
-    {{ navigation() }}
-    <div class="identity">
-      <span class="avatar">{{ (user.name or 'У')|first|upper }}</span>
-      <div class="identity-label"><strong>{{ user.name }}</strong><small>{{ 'Администратор' if is_admin else 'Покупатель' }}</small></div>
-      {{ signout() }}
-    </div>
-  </aside>
-  <header class="mobile-header">
-    <a class="brand-link" href="{{ nav_items[0][2] }}">{{ brand() }}</a>
-    <details class="mobile-menu"><summary aria-label="Меню">{{ icon('menu') }}</summary>
-      <div class="mobile-nav">{{ navigation() }}<div class="identity"><span class="identity-label">{{ user.name }}</span>{{ signout() }}</div></div>
-    </details>
-  </header>
-{% else %}
-  <aside class="guest-aside">
-    {{ brand() }}
-    <div class="specimen" aria-hidden="true">
-      <div class="ticket-print">
-        <div class="ticket-face">
-          <div class="specimen-title">Подарочный<br>сертификат</div>
-          <div class="specimen-brand">{{ icon('brand', 'brand-mark') }} Тираж</div>
-        </div>
-        <div class="ticket-stub"><span>ОБРАЗЕЦ</span><i></i></div>
-      </div>
-    </div>
-    <span class="guest-caption">Система управления продажами сертификатов</span>
-  </aside>
-{% endif %}
-<div class="main-shell">
-  {% if user %}
-    <header class="topbar"><div class="breadcrumb"><span>{{ area_name }}</span>
-      {% for key, label, url, glyph in nav_items if key == active %}<b aria-hidden="true">/</b><strong>{{ label }}</strong>{% endfor %}
-    </div>{% if today_label %}<span class="top-date">{{ icon('calendar') }}{{ today_label }}</span>{% endif %}</header>
-  {% endif %}
-  <main id="content" tabindex="-1" class="{{ 'content' if user else 'guest-content' }}">
-    {% if flashes %}<div class="notifications" aria-live="polite">{% for message in flashes %}<p class="notice">{{ message }}</p>{% endfor %}</div>{% endif %}
-    {% block content %}{% endblock %}
-  </main>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#e3e7dc"><title>{% block title %}Магазин{% endblock %} · фиКУС</title><link rel="icon" href="/static/favicon.svg"><link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script></head>
+<body>{% from 'ui.html' import icon %}{% from 'forms.html' import token %}
+<a class="skip-link" href="#content">К содержимому</a>
+<div class="app-frame"><div class="app-scroll">
+<header class="topbar"><a class="wordmark" href="{{ '/admin' if admin else '/shop' }}" aria-label="фиКУС — на главную"><img class="ficus-mark" src="/static/ficus-mascot.png" alt="" width="54" height="54"><span>фиКУС<small>цифровой маркет</small></span></a><div class="topbar-actions">{% if user %}<span class="identity">{{ 'Администратор' if admin else user.name.split(' ')[0] }}</span><form action="/logout" method="post">{{ token(csrf_token) }}<button class="icon-button" aria-label="Выйти" title="Выйти">{{ icon('logout') }}</button></form>{% else %}<a class="button secondary small-button" href="/login">Войти</a>{% endif %}</div></header>
+<main id="content">{% for message in flashes %}<div class="notice" role="status">{{ icon('check') }}<span>{{ message }}</span></div>{% endfor %}{% block content %}{% endblock %}
+<footer class="app-footer">{% if admin %}<a href="/admin/inventory">Склад кодов</a><a href="/admin/audit">Журнал изменений</a><a href="/shop">Магазин</a>{% else %}<span>Учебный магазин · демонстрационные коды</span>{% endif %}</footer></main>
 </div>
-</body>
-</html>
+<nav class="bottom-nav" aria-label="Основная навигация"><div class="nav-main {% if admin %}admin-nav{% endif %}">
+{% if admin %}{% set links=[('/admin/catalog','Товары','catalog',active in ['catalog','inventory']),('/admin','Оплаты','paid',active in ['payments','orders']),('/admin/cards','Реквизиты','wallet',active=='cards'),('/admin/reports','Отчёты','reports',active in ['reports','audit'])] %}
+{% elif user %}{% set links=[('/shop','Каталог','shop',active=='shop'),('/orders','Покупки','orders',active=='my-orders'),('/balance','Баланс','wallet',active=='balance')] %}
+{% elif guest_customer %}{% set links=[('/shop','Каталог','shop',active=='shop'),('/orders','Покупки','orders',active=='my-orders'),('/login','Войти','user',request.url.path=='/login')] %}
+{% else %}{% set links=[('/shop','Каталог','shop',active=='shop'),('/login','Войти','user',request.url.path=='/login'),('/register','Регистрация','plus',request.url.path=='/register')] %}{% endif %}
+{% for url,name,symbol,selected in links %}<a href="{{ url }}" class="{{ 'active' if selected }}" {% if selected %}aria-current="page"{% endif %}>{{ icon(symbol) }}<span>{{ name }}</span></a>{% endfor %}</div>
+{% if admin %}<a class="nav-cart" href="/shop" aria-label="Открыть магазин">{{ icon('shop') }}</a>{% else %}<a class="nav-cart {{ 'selected' if active=='cart' }}" href="/cart" aria-label="Корзина, {{ cart_count }} товаров">{{ icon('bag') }}{% if cart_count %}<b>{{ cart_count }}</b>{% endif %}</a>{% endif %}</nav></div>
+</body></html>

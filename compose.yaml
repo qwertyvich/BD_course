@@ -1,4 +1,4 @@
-name: tirazh
+name: fikus-course
 x-client: &client
   PGHOST: db
   PGDATABASE: store
@@ -34,7 +34,7 @@ services:
     environment:
       <<: *client
       SESSION_SECRET: ${SESSION_SECRET:?run setup}
-    ports: ["127.0.0.1:${PORT:-8000}:8000"]
+    ports: ["127.0.0.1:${PORT:-8010}:8000"]
     depends_on:
       init: {condition: service_completed_successfully}
   expiry:

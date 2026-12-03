@@ -1,0 +1,154 @@
+{
+  "checked_at": "2026-12-04T01:39:08.595729+03:00",
+  "tests": 29,
+  "failures": 0,
+  "seconds": 5.156,
+  "database": "PostgreSQL 17 in Docker, separate database per test",
+  "checks": [
+    {
+      "name": "test_cart_uses_database_price_and_product_image_upload",
+      "location": "test_http.WebTests.test_cart_uses_database_price_and_product_image_upload",
+      "status": "passed"
+    },
+    {
+      "name": "test_catalog_crud_filters_and_pagination",
+      "location": "test_http.WebTests.test_catalog_crud_filters_and_pagination",
+      "status": "passed"
+    },
+    {
+      "name": "test_expired_guest_cookie_is_rejected_by_server",
+      "location": "test_http.WebTests.test_expired_guest_cookie_is_rejected_by_server",
+      "status": "passed"
+    },
+    {
+      "name": "test_guest_creation_rolls_back_on_shortage_and_reuses_identity",
+      "location": "test_http.WebTests.test_guest_creation_rolls_back_on_shortage_and_reuses_identity",
+      "status": "passed"
+    },
+    {
+      "name": "test_guest_purchase_is_private_and_registration_keeps_history",
+      "location": "test_http.WebTests.test_guest_purchase_is_private_and_registration_keeps_history",
+      "status": "passed"
+    },
+    {
+      "name": "test_login_logout_and_missing_form_token",
+      "location": "test_http.WebTests.test_login_logout_and_missing_form_token",
+      "status": "passed"
+    },
+    {
+      "name": "test_missing_requisites_rolls_back_order_and_keeps_cart",
+      "location": "test_http.WebTests.test_missing_requisites_rolls_back_order_and_keeps_cart",
+      "status": "passed"
+    },
+    {
+      "name": "test_sale_through_two_accounts_and_reports",
+      "location": "test_http.WebTests.test_sale_through_two_accounts_and_reports",
+      "status": "passed"
+    },
+    {
+      "name": "test_wallet_topup_and_payment_through_http_with_private_access",
+      "location": "test_http.WebTests.test_wallet_topup_and_payment_through_http_with_private_access",
+      "status": "passed"
+    },
+    {
+      "name": "test_last_code_buyer_a_first",
+      "location": "test_model.ConcurrencyTests.test_last_code_buyer_a_first",
+      "status": "passed"
+    },
+    {
+      "name": "test_last_code_buyer_b_first",
+      "location": "test_model.ConcurrencyTests.test_last_code_buyer_b_first",
+      "status": "passed"
+    },
+    {
+      "name": "test_last_code_first_rolls_back",
+      "location": "test_model.ConcurrencyTests.test_last_code_first_rolls_back",
+      "status": "passed"
+    },
+    {
+      "name": "test_demo_seed_is_repeatable_and_has_four_order_states",
+      "location": "test_model.MigrationTest.test_demo_seed_is_repeatable_and_has_four_order_states",
+      "status": "passed"
+    },
+    {
+      "name": "test_existing_order_survives_deadline_migration_and_second_run",
+      "location": "test_model.MigrationTest.test_existing_order_survives_deadline_migration_and_second_run",
+      "status": "passed"
+    },
+    {
+      "name": "test_analytical_reports_on_known_fixture",
+      "location": "test_model.ModelTests.test_analytical_reports_on_known_fixture",
+      "status": "passed"
+    },
+    {
+      "name": "test_cancellation_and_expiry_preserve_history_and_release_stock",
+      "location": "test_model.ModelTests.test_cancellation_and_expiry_preserve_history_and_release_stock",
+      "status": "passed"
+    },
+    {
+      "name": "test_catalog_crud_and_restricted_role",
+      "location": "test_model.ModelTests.test_catalog_crud_and_restricted_role",
+      "status": "passed"
+    },
+    {
+      "name": "test_import_is_atomic_for_duplicate_or_bad_format",
+      "location": "test_model.ModelTests.test_import_is_atomic_for_duplicate_or_bad_format",
+      "status": "passed"
+    },
+    {
+      "name": "test_issuance_failure_after_payment_rolls_back_payment_and_audit",
+      "location": "test_model.ModelTests.test_issuance_failure_after_payment_rolls_back_payment_and_audit",
+      "status": "passed"
+    },
+    {
+      "name": "test_paid_order_snapshot_visibility_and_audit",
+      "location": "test_model.ModelTests.test_paid_order_snapshot_visibility_and_audit",
+      "status": "passed"
+    },
+    {
+      "name": "test_shortage_after_first_line_rolls_back_every_write",
+      "location": "test_model.ModelTests.test_shortage_after_first_line_rolls_back_every_write",
+      "status": "passed"
+    },
+    {
+      "name": "test_trigger_rejects_issued_release_and_mismatched_code",
+      "location": "test_model.ModelTests.test_trigger_rejects_issued_release_and_mismatched_code",
+      "status": "passed"
+    },
+    {
+      "name": "test_credit_exact_amount_once_and_card_history",
+      "location": "test_wallet.WalletTests.test_credit_exact_amount_once_and_card_history",
+      "status": "passed"
+    },
+    {
+      "name": "test_issue_failure_restores_wallet_balance_and_order",
+      "location": "test_wallet.WalletTests.test_issue_failure_restores_wallet_balance_and_order",
+      "status": "passed"
+    },
+    {
+      "name": "test_rejection_releases_stock_without_money_or_issue",
+      "location": "test_wallet.WalletTests.test_rejection_releases_stock_without_money_or_issue",
+      "status": "passed"
+    },
+    {
+      "name": "test_submitted_payment_keeps_reserve_until_admin_decides",
+      "location": "test_wallet.WalletTests.test_submitted_payment_keeps_reserve_until_admin_decides",
+      "status": "passed"
+    },
+    {
+      "name": "test_two_wallet_payments_cannot_spend_same_credit",
+      "location": "test_wallet.WalletTests.test_two_wallet_payments_cannot_spend_same_credit",
+      "status": "passed"
+    },
+    {
+      "name": "test_wallet_sale_and_insufficient_funds_are_atomic",
+      "location": "test_wallet.WalletTests.test_wallet_sale_and_insufficient_funds_are_atomic",
+      "status": "passed"
+    },
+    {
+      "name": "test_lock_timeout_rolls_back_and_connection_can_retry",
+      "location": "test_model.ConcurrencyTests",
+      "status": "passed"
+    }
+  ]
+}

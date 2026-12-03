@@ -9,30 +9,30 @@
   </defs>
   <rect width="760" height="419" fill="white" />
   <rect x="4" y="5" width="196" height="57" fill="#e6efeb" stroke="#285347" stroke-width="1.6" />
-  <text x="102" y="29" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#172824">Соединение А</text>
-  <text x="102" y="51" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">Первый заказ</text>
+  <text x="102" y="29" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#172824">Соединение А</text>
+  <text x="102" y="51" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">Первый заказ</text>
   <path d="M102 62 V403" stroke="#8a9a94" stroke-width="1.6" stroke-dasharray="4 4" />
   <rect x="280" y="5" width="184" height="57" fill="#e6efeb" stroke="#285347" stroke-width="1.6" />
-  <text x="372" y="29" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#172824">PostgreSQL</text>
-  <text x="372" y="51" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">Строка продукта</text>
+  <text x="372" y="29" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#172824">PostgreSQL</text>
+  <text x="372" y="51" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">Строка продукта</text>
   <path d="M372 62 V403" stroke="#8a9a94" stroke-width="1.6" stroke-dasharray="4 4" />
   <rect x="554" y="5" width="204" height="57" fill="#e6efeb" stroke="#285347" stroke-width="1.6" />
-  <text x="656" y="29" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#172824">Соединение Б</text>
-  <text x="656" y="51" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">Второй заказ</text>
+  <text x="656" y="29" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#172824">Соединение Б</text>
+  <text x="656" y="51" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">Второй заказ</text>
   <path d="M656 62 V403" stroke="#8a9a94" stroke-width="1.6" stroke-dasharray="4 4" />
   <rect x="366" y="96" width="12" height="158" fill="#d3e2db" stroke="#285347" stroke-width="1.2" />
   <path d="M102 96 H366" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
-  <text x="234.0" y="87" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#172824">Захватывает блокировку</text>
+  <text x="234.0" y="87" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#172824">Захватывает блокировку</text>
   <path d="M656 147 H378" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
-  <text x="517.0" y="138" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#172824">Запрашивает ту же строку</text>
+  <text x="517.0" y="138" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#172824">Запрашивает ту же строку</text>
   <path d="M378 198 H656" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" stroke-dasharray="6 4" />
-  <text x="517.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#172824">Ожидание блокировки</text>
+  <text x="517.0" y="189" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#172824">Ожидание блокировки</text>
   <path d="M102 254 H366" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
-  <text x="234.0" y="245" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#172824">Сохраняет резерв, COMMIT</text>
+  <text x="234.0" y="245" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#172824">Сохраняет резерв, COMMIT</text>
   <path d="M372 305 H656" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" stroke-dasharray="6 4" />
-  <text x="514.0" y="296" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#172824">Блокировка получена</text>
+  <text x="514.0" y="296" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#172824">Блокировка получена</text>
   <path d="M656 356 H372" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
-  <text x="514.0" y="347" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#172824">Ищет свободный код</text>
+  <text x="514.0" y="347" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#172824">Ищет свободный код</text>
   <path d="M372 405 H656" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" stroke-dasharray="6 4" />
-  <text x="514.0" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#172824">Кодов нет. Ошибка и откат</text>
+  <text x="514.0" y="396" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#172824">Кодов нет. Ошибка и откат</text>
 </svg>

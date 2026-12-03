@@ -1,0 +1,677 @@
+{
+  "customers": {
+    "columns": [
+      {
+        "column_name": "id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "name",
+        "data_type": "text",
+        "nullable": false
+      },
+      {
+        "column_name": "email",
+        "data_type": "text",
+        "nullable": true
+      },
+      {
+        "column_name": "password_hash",
+        "data_type": "text",
+        "nullable": true
+      },
+      {
+        "column_name": "role",
+        "data_type": "text",
+        "nullable": false
+      },
+      {
+        "column_name": "guest_key_hash",
+        "data_type": "text",
+        "nullable": true
+      },
+      {
+        "column_name": "guest_expires_at",
+        "data_type": "timestamptz",
+        "nullable": true
+      }
+    ],
+    "keys": [
+      {
+        "name": "customers_email_key",
+        "type": "UNIQUE",
+        "columns": [
+          "email"
+        ]
+      },
+      {
+        "name": "customers_guest_key_hash_key",
+        "type": "UNIQUE",
+        "columns": [
+          "guest_key_hash"
+        ]
+      },
+      {
+        "name": "customers_pkey",
+        "type": "PRIMARY KEY",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  "services": {
+    "columns": [
+      {
+        "column_name": "id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "name",
+        "data_type": "text",
+        "nullable": false
+      }
+    ],
+    "keys": [
+      {
+        "name": "services_name_key",
+        "type": "UNIQUE",
+        "columns": [
+          "name"
+        ]
+      },
+      {
+        "name": "services_pkey",
+        "type": "PRIMARY KEY",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  "products": {
+    "columns": [
+      {
+        "column_name": "id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "service_id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "nominal",
+        "data_type": "numeric(12,2)",
+        "nullable": false
+      },
+      {
+        "column_name": "price",
+        "data_type": "numeric(12,2)",
+        "nullable": false
+      },
+      {
+        "column_name": "active",
+        "data_type": "boolean",
+        "nullable": false
+      },
+      {
+        "column_name": "title",
+        "data_type": "text",
+        "nullable": false
+      },
+      {
+        "column_name": "description",
+        "data_type": "text",
+        "nullable": false
+      },
+      {
+        "column_name": "region",
+        "data_type": "text",
+        "nullable": false
+      },
+      {
+        "column_name": "currency",
+        "data_type": "text",
+        "nullable": false
+      },
+      {
+        "column_name": "image_data",
+        "data_type": "bytea",
+        "nullable": true
+      },
+      {
+        "column_name": "image_type",
+        "data_type": "text",
+        "nullable": true
+      }
+    ],
+    "keys": [
+      {
+        "name": "products_pkey",
+        "type": "PRIMARY KEY",
+        "columns": [
+          "id"
+        ]
+      },
+      {
+        "name": "products_service_id_fkey",
+        "type": "FOREIGN KEY",
+        "columns": [
+          "service_id"
+        ]
+      },
+      {
+        "name": "products_service_id_nominal_currency_region_key",
+        "type": "UNIQUE",
+        "columns": [
+          "service_id",
+          "nominal",
+          "currency",
+          "region"
+        ]
+      }
+    ]
+  },
+  "batches": {
+    "columns": [
+      {
+        "column_name": "id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "product_id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "label",
+        "data_type": "text",
+        "nullable": false
+      },
+      {
+        "column_name": "received_at",
+        "data_type": "timestamptz",
+        "nullable": false
+      }
+    ],
+    "keys": [
+      {
+        "name": "batches_pkey",
+        "type": "PRIMARY KEY",
+        "columns": [
+          "id"
+        ]
+      },
+      {
+        "name": "batches_product_id_fkey",
+        "type": "FOREIGN KEY",
+        "columns": [
+          "product_id"
+        ]
+      }
+    ]
+  },
+  "codes": {
+    "columns": [
+      {
+        "column_name": "id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "batch_id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "token",
+        "data_type": "text",
+        "nullable": false
+      }
+    ],
+    "keys": [
+      {
+        "name": "codes_batch_id_fkey",
+        "type": "FOREIGN KEY",
+        "columns": [
+          "batch_id"
+        ]
+      },
+      {
+        "name": "codes_pkey",
+        "type": "PRIMARY KEY",
+        "columns": [
+          "id"
+        ]
+      },
+      {
+        "name": "codes_token_key",
+        "type": "UNIQUE",
+        "columns": [
+          "token"
+        ]
+      }
+    ]
+  },
+  "orders": {
+    "columns": [
+      {
+        "column_name": "id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "customer_id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "status",
+        "data_type": "text",
+        "nullable": false
+      },
+      {
+        "column_name": "created_at",
+        "data_type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "column_name": "expires_at",
+        "data_type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "column_name": "card_id",
+        "data_type": "bigint",
+        "nullable": true
+      },
+      {
+        "column_name": "submitted_at",
+        "data_type": "timestamptz",
+        "nullable": true
+      }
+    ],
+    "keys": [
+      {
+        "name": "orders_card_id_fkey",
+        "type": "FOREIGN KEY",
+        "columns": [
+          "card_id"
+        ]
+      },
+      {
+        "name": "orders_customer_id_fkey",
+        "type": "FOREIGN KEY",
+        "columns": [
+          "customer_id"
+        ]
+      },
+      {
+        "name": "orders_pkey",
+        "type": "PRIMARY KEY",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  "items": {
+    "columns": [
+      {
+        "column_name": "id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "order_id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "product_id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "unit_price",
+        "data_type": "numeric(12,2)",
+        "nullable": false
+      }
+    ],
+    "keys": [
+      {
+        "name": "items_order_id_fkey",
+        "type": "FOREIGN KEY",
+        "columns": [
+          "order_id"
+        ]
+      },
+      {
+        "name": "items_pkey",
+        "type": "PRIMARY KEY",
+        "columns": [
+          "id"
+        ]
+      },
+      {
+        "name": "items_product_id_fkey",
+        "type": "FOREIGN KEY",
+        "columns": [
+          "product_id"
+        ]
+      }
+    ]
+  },
+  "reservations": {
+    "columns": [
+      {
+        "column_name": "id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "item_id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "code_id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "released_at",
+        "data_type": "timestamptz",
+        "nullable": true
+      }
+    ],
+    "keys": [
+      {
+        "name": "reservations_code_id_fkey",
+        "type": "FOREIGN KEY",
+        "columns": [
+          "code_id"
+        ]
+      },
+      {
+        "name": "reservations_item_id_fkey",
+        "type": "FOREIGN KEY",
+        "columns": [
+          "item_id"
+        ]
+      },
+      {
+        "name": "reservations_item_id_key",
+        "type": "UNIQUE",
+        "columns": [
+          "item_id"
+        ]
+      },
+      {
+        "name": "reservations_pkey",
+        "type": "PRIMARY KEY",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  "payments": {
+    "columns": [
+      {
+        "column_name": "order_id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "amount",
+        "data_type": "numeric(14,2)",
+        "nullable": false
+      },
+      {
+        "column_name": "paid_at",
+        "data_type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "column_name": "method",
+        "data_type": "text",
+        "nullable": false
+      }
+    ],
+    "keys": [
+      {
+        "name": "payments_order_id_fkey",
+        "type": "FOREIGN KEY",
+        "columns": [
+          "order_id"
+        ]
+      },
+      {
+        "name": "payments_pkey",
+        "type": "PRIMARY KEY",
+        "columns": [
+          "order_id"
+        ]
+      }
+    ]
+  },
+  "issues": {
+    "columns": [
+      {
+        "column_name": "reservation_id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "issued_at",
+        "data_type": "timestamptz",
+        "nullable": false
+      }
+    ],
+    "keys": [
+      {
+        "name": "issues_pkey",
+        "type": "PRIMARY KEY",
+        "columns": [
+          "reservation_id"
+        ]
+      },
+      {
+        "name": "issues_reservation_id_fkey",
+        "type": "FOREIGN KEY",
+        "columns": [
+          "reservation_id"
+        ]
+      }
+    ]
+  },
+  "payment_cards": {
+    "columns": [
+      {
+        "column_name": "id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "label",
+        "data_type": "text",
+        "nullable": false
+      },
+      {
+        "column_name": "bank",
+        "data_type": "text",
+        "nullable": false
+      },
+      {
+        "column_name": "recipient",
+        "data_type": "text",
+        "nullable": false
+      },
+      {
+        "column_name": "number",
+        "data_type": "text",
+        "nullable": false
+      },
+      {
+        "column_name": "active",
+        "data_type": "boolean",
+        "nullable": false
+      }
+    ],
+    "keys": [
+      {
+        "name": "payment_cards_pkey",
+        "type": "PRIMARY KEY",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  "topups": {
+    "columns": [
+      {
+        "column_name": "id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "customer_id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "card_id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "amount",
+        "data_type": "numeric(12,2)",
+        "nullable": false
+      },
+      {
+        "column_name": "status",
+        "data_type": "text",
+        "nullable": false
+      },
+      {
+        "column_name": "created_at",
+        "data_type": "timestamptz",
+        "nullable": false
+      },
+      {
+        "column_name": "confirmed_at",
+        "data_type": "timestamptz",
+        "nullable": true
+      }
+    ],
+    "keys": [
+      {
+        "name": "topups_card_id_fkey",
+        "type": "FOREIGN KEY",
+        "columns": [
+          "card_id"
+        ]
+      },
+      {
+        "name": "topups_customer_id_fkey",
+        "type": "FOREIGN KEY",
+        "columns": [
+          "customer_id"
+        ]
+      },
+      {
+        "name": "topups_pkey",
+        "type": "PRIMARY KEY",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  "wallet_entries": {
+    "columns": [
+      {
+        "column_name": "id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "customer_id",
+        "data_type": "bigint",
+        "nullable": false
+      },
+      {
+        "column_name": "amount",
+        "data_type": "numeric(14,2)",
+        "nullable": false
+      },
+      {
+        "column_name": "topup_id",
+        "data_type": "bigint",
+        "nullable": true
+      },
+      {
+        "column_name": "order_id",
+        "data_type": "bigint",
+        "nullable": true
+      },
+      {
+        "column_name": "created_at",
+        "data_type": "timestamptz",
+        "nullable": false
+      }
+    ],
+    "keys": [
+      {
+        "name": "wallet_entries_customer_id_fkey",
+        "type": "FOREIGN KEY",
+        "columns": [
+          "customer_id"
+        ]
+      },
+      {
+        "name": "wallet_entries_order_id_fkey",
+        "type": "FOREIGN KEY",
+        "columns": [
+          "order_id"
+        ]
+      },
+      {
+        "name": "wallet_entries_order_id_key",
+        "type": "UNIQUE",
+        "columns": [
+          "order_id"
+        ]
+      },
+      {
+        "name": "wallet_entries_pkey",
+        "type": "PRIMARY KEY",
+        "columns": [
+          "id"
+        ]
+      },
+      {
+        "name": "wallet_entries_topup_id_fkey",
+        "type": "FOREIGN KEY",
+        "columns": [
+          "topup_id"
+        ]
+      },
+      {
+        "name": "wallet_entries_topup_id_key",
+        "type": "UNIQUE",
+        "columns": [
+          "topup_id"
+        ]
+      }
+    ]
+  }
+}

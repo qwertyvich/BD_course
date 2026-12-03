@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" viewBox="0 0 900 720" role="img" aria-labelledby="title desc">
+  <title id="title">Контекст системы продажи сертификатов</title>
+  <desc id="desc">Покупатель и администратор обмениваются документами с системой.</desc>
+  <defs>
+    <marker id="end" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" viewBox="0 0 10 10">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#536a63" />
+    </marker>
+  </defs>
+  <rect width="900" height="720" fill="white" />
+  <rect x="320" y="200" width="260" height="170" rx="12" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="450.0" y="262.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">0</text>
+  <text x="450.0" y="293.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Управлять продажами</text>
+  <text x="450.0" y="324.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">сертификатов</text>
+  <rect x="20" y="220" width="210" height="110" rx="0" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="125.0" y="282.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Покупатель</text>
+  <rect x="670" y="220" width="210" height="110" rx="0" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="775.0" y="282.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Администратор</text>
+  <path d="M230 245 H320" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <path d="M320 310 H230" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <path d="M670 245 H580" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <path d="M580 310 H670" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="180" y="145" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#172824">Корзина; регистрация;</text>
+  <text x="180" y="174" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#172824">сообщение об оплате</text>
+  <text x="720" y="145" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#172824">Товары; CSV; реквизиты;</text>
+  <text x="720" y="174" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#172824">подтверждение перевода</text>
+  <text x="180" y="425" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#172824">Каталог; реквизиты; баланс;</text>
+  <text x="180" y="454" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#172824">статус заказа и коды</text>
+  <text x="720" y="425" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#172824">Остатки; заказы;</text>
+  <text x="720" y="454" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#172824">отчёты; ошибки</text>
+  <text x="450" y="565" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Граница системы: учёт, резерв, подтверждение и выдача.</text>
+  <text x="450" y="603" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Платёжный шлюз и погашение сертификата у партнёра</text>
+  <text x="450" y="641" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">находятся вне учебного проекта.</text>
+</svg>

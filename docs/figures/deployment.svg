@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" role="img" aria-labelledby="title desc">
+  <title id="title">Развёртывание на MacBook</title>
+  <desc id="desc">Четыре сервиса Compose; PostgreSQL доступен только внутри сети.</desc>
+  <defs>
+    <marker id="end" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" viewBox="0 0 10 10">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#536a63" />
+    </marker>
+  </defs>
+  <rect width="900" height="900" fill="white" />
+  <rect x="20" y="15" width="860" height="850" rx="0" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="450.0" y="447.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824" />
+  <text x="50" y="55" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#172824">MacBook · Docker Desktop · проект fikus-course</text>
+  <rect x="240" y="100" width="420" height="90" rx="0" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="450.0" y="152.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Браузер: localhost:8010</text>
+  <rect x="240" y="300" width="420" height="100" rx="0" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="450.0" y="342.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">web · FastAPI / Uvicorn</text>
+  <text x="450.0" y="373.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Порт контейнера 8000</text>
+  <path d="M450 190 V300" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <rect x="364.2" y="230" width="171.6" height="29" fill="white" />
+  <text x="450" y="253" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#172824">127.0.0.1:8010</text>
+  <rect x="40" y="540" width="230" height="110" rx="0" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="155.0" y="587.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">init</text>
+  <text x="155.0" y="618.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Миграции и данные</text>
+  <rect x="345" y="540" width="230" height="110" rx="0" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="460.0" y="587.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">db</text>
+  <text x="460.0" y="618.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">PostgreSQL 17</text>
+  <rect x="650" y="540" width="210" height="110" rx="0" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="755.0" y="587.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">expiry</text>
+  <text x="755.0" y="618.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Проверка сроков</text>
+  <path d="M450 400 V540" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <rect x="392.7" y="460" width="114.60000000000001" height="29" fill="white" />
+  <text x="450" y="483" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#172824">store_app</text>
+  <path d="M270 600 H345" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <path d="M650 600 H575" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <rect x="280" y="750" width="360" height="80" rx="0" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="460.0" y="797.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Том pgdata: данные БД</text>
+  <path d="M460 650 V750" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+</svg>

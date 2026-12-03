@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="858" viewBox="0 0 900 858" role="img" aria-labelledby="title desc">
+  <title id="title">Процесс оформления и выдачи</title>
+  <desc id="desc">Процесс оформления и выдачи</desc>
+  <defs>
+    <marker id="end" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" viewBox="0 0 10 10">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#536a63" />
+    </marker>
+  </defs>
+  <rect width="900" height="858" fill="white" />
+  <text x="35" y="67" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#172824">Покупатель</text>
+  <rect x="260" y="25" width="600" height="88" rx="12" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="560.0" y="76.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Добавить карты в корзину; оформить заказ</text>
+  <path d="M560 113 V153" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="35" y="195" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#172824">Веб-сервер</text>
+  <rect x="260" y="153" width="600" height="88" rx="12" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="560.0" y="204.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Проверить доступ, CSRF и корзину</text>
+  <path d="M560 241 V281" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="35" y="323" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#172824">PostgreSQL</text>
+  <rect x="260" y="281" width="600" height="88" rx="12" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="560.0" y="317.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Занять продукты; найти свободные коды</text>
+  <text x="560.0" y="348.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Записать заказ, позиции и резервы</text>
+  <path d="M560 369 V409" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="35" y="451" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#172824">Администратор</text>
+  <rect x="260" y="409" width="600" height="88" rx="12" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="560.0" y="460.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Проверить перевод и подтвердить сумму</text>
+  <path d="M560 497 V537" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="35" y="579" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#172824">PostgreSQL</text>
+  <rect x="260" y="537" width="600" height="88" rx="12" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="560.0" y="573.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Занять заказ; проверить срок и сумму</text>
+  <text x="560.0" y="604.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Записать платёж и выдачи; статус paid</text>
+  <path d="M560 625 V665" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="35" y="707" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#172824">Покупатель</text>
+  <rect x="260" y="665" width="600" height="88" rx="12" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="560.0" y="716.0" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Открыть свой заказ и получить коды</text>
+</svg>

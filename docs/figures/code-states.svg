@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="790" viewBox="0 0 900 790" role="img" aria-labelledby="title desc">
+  <title id="title">Состояние экземпляра сертификата</title>
+  <desc id="desc">Состояние вычисляется из резерва и выдачи; отдельного codes.status нет.</desc>
+  <defs>
+    <marker id="end" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" viewBox="0 0 10 10">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#536a63" />
+    </marker>
+  </defs>
+  <rect width="900" height="790" fill="white" />
+  <rect x="220" y="25" width="460" height="105" rx="12" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="450.0" y="69.5" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Свободен</text>
+  <text x="450.0" y="100.5" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Нет незакрытого резерва</text>
+  <rect x="220" y="290" width="460" height="105" rx="12" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="450.0" y="334.5" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Зарезервирован</text>
+  <text x="450.0" y="365.5" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Резерв есть, выдачи нет</text>
+  <rect x="220" y="570" width="460" height="105" rx="12" fill="white" stroke="#172824" stroke-width="2" />
+  <text x="450.0" y="614.5" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Выдан</text>
+  <text x="450.0" y="645.5" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Резерв и факт выдачи есть</text>
+  <path d="M450 130 V290" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <rect x="381.3" y="192" width="137.4" height="29" fill="white" />
+  <text x="450" y="215" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#172824">place_order</text>
+  <path d="M450 395 V570" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <rect x="369.9" y="467" width="160.20000000000002" height="29" fill="white" />
+  <text x="450" y="490" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#172824">confirm_order</text>
+  <path d="M220 345 H55 V78 H220" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <rect x="63.5" y="192" width="183.0" height="58" fill="white" />
+  <text x="155" y="215" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#172824">close_order</text>
+  <text x="155" y="243" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#172824">освобождает код</text>
+  <text x="450" y="745" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#172824">Выданный код повторно в продажу не возвращается.</text>
+</svg>

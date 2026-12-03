@@ -8,9 +8,9 @@ REPORTS = {
     "dynamics": ("Продажи по дням", ["Дата", "Оборот, ₽", "Оплаты", "Изменение за день, ₽"]),
     "ranking": (
         "Рейтинг номиналов",
-        ["Место", "Партнёр", "Номинал, ₽", "Выдано", "Оборот, ₽", "Доля, %"],
+        ["Место", "Бренд", "Номинал", "Валюта", "Регион", "Выдано", "Оборот, ₽", "Доля, %"],
     ),
-    "stock": ("Остатки по номиналам", ["Партнёр", "Номинал, ₽", "Свободно", "В резерве", "Выдано"]),
+    "stock": ("Остатки по номиналам", ["Бренд", "Номинал", "Валюта", "Регион", "Свободно", "В резерве", "Выдано"]),
     "repeat_buyers": (
         "Повторные покупки",
         ["Покупатель", "Электронная почта", "Покупки", "Оборот, ₽"],
@@ -46,9 +46,10 @@ def reports(request: Request):
     "/admin/reports/refresh",
     dependencies=[Depends(access("admin"))],
     status_code=302,
-    openapi_extra=form_contract(),
+    openapi_extra=form_contract("return_to"),
 )
 def refresh(request: Request):
     request.state.conn.execute("SELECT refresh_sales()")
     flash(request, "Сводка продаж обновлена.")
-    return redirect("/admin/reports")
+    # Возврат только на две известные страницы, без произвольных URL из формы.
+    return redirect("/admin" if request.state.form.get("return_to") == "/admin" else "/admin/reports")

@@ -3,3 +3,8 @@
 docs
 __pycache__
 *.pyc
+.venv
+.work
+submission
+benchmark-result
+*.dump

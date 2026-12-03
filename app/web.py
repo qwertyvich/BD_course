@@ -12,7 +12,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from starlette.staticfiles import StaticFiles
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from app import catalog, orders, reports
+from app import cart, catalog, orders, reports, wallet
 from app.common import (
     form_contract,
     abort,
@@ -25,11 +25,13 @@ from app.common import (
     rows,
     templates,
     transaction,
+    GUEST_COOKIE,
+    guest_digest,
 )
 from app.db import ROOT, query_file
 
 app = FastAPI(
-    title="Тираж",
+    title="фиКУС · цифровые подарочные сертификаты",
     default_response_class=HTMLResponse,
     dependencies=[Depends(check_form, scope="function"), Depends(transaction, scope="function")],
 )
@@ -37,7 +39,7 @@ app.add_middleware(
     SessionMiddleware, secret_key=os.environ["SESSION_SECRET"], same_site="lax", max_age=None
 )
 app.mount("/static", StaticFiles(directory=ROOT / "app/static"), name="static")
-for router in (catalog.router, orders.router, reports.router):
+for router in (cart.router, catalog.router, orders.router, reports.router, wallet.router):
     app.include_router(router)
 
 
@@ -51,6 +53,8 @@ async def response_headers(request: Request, call_next):
 
 
 def display(value):
+    if value is None:
+        return "—"
     if isinstance(value, datetime):
         return value.strftime("%d.%m.%Y %H:%M")
     if isinstance(value, date):
@@ -61,6 +65,7 @@ def display(value):
 
 
 templates.env.filters["display"] = display
+templates.env.filters["card_number"] = lambda value: " ".join(value[i:i+4] for i in range(0, len(value), 4))
 
 
 @app.exception_handler(psycopg.Error)
@@ -71,6 +76,7 @@ def database_error(request: Request, exc):
         "23514": "Значение нарушает ограничение базы данных.",
         "22003": "Число выходит за допустимый диапазон.",
         "40P01": "Конфликт транзакций. Повторите операцию.",
+        "55P03": "Данные заняты другой операцией. Повторите действие через несколько секунд.",
     }
     msg = exc.diag.message_primary if exc.sqlstate == "P0001" else messages.get(exc.sqlstate)
     if not msg:
@@ -91,7 +97,7 @@ def http_error(request: Request, exc):
     fallback = {
         403: "Недостаточно прав для этого действия.",
         404: "Запись или страница не найдена.",
-        413: "Файл слишком большой. Максимум 256 КиБ.",
+        413: "Файл слишком большой. Изображение — до 2 МиБ, форма — до 3 МиБ.",
     }
     return page(
         request,
@@ -104,11 +110,8 @@ def http_error(request: Request, exc):
 
 @app.get("/")
 def home(request: Request):
-    return redirect(
-        "/login"
-        if not request.state.user
-        else ("/admin" if request.state.user["role"] == "admin" else "/shop")
-    )
+    user = request.state.user
+    return redirect("/admin" if user and user["role"] == "admin" else "/shop")
 
 
 @app.get("/login")
@@ -136,8 +139,10 @@ def login(request: Request):
             problem="Проверьте почту и пароль.",
             status_code=401,
         )
+    cart_value = request.session.get("cart", {})
     request.session.clear()
     request.session["uid"] = account["id"]
+    request.session["cart"] = cart_value
     return redirect("/")
 
 
@@ -156,55 +161,31 @@ def register(request: Request):
     email = label(request.state.form.get("email"), 150).lower()
     if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email) or not 8 <= len(password) <= 128:
         abort(400, "Введите корректную почту и пароль длиной от 8 до 128 знаков.")
-    buyer = one(
-        request,
-        "SELECT register_buyer(%s,%s,%s) AS id",
-        (label(request.state.form.get("name"), 90), email, generate_password_hash(password)),
-    )
+    values = (label(request.state.form.get("name"), 90), email, generate_password_hash(password))
+    if request.state.guest:
+        buyer = one(request, "SELECT register_guest_buyer(%s,%s,%s,%s) AS id", (guest_digest(request.cookies[GUEST_COOKIE]), *values))
+    else:
+        buyer = one(request, "SELECT register_buyer(%s,%s,%s) AS id", values)
+    cart_value = request.session.get("cart", {})
     request.session.clear()
     request.session["uid"] = buyer["id"]
-    return redirect("/shop")
+    request.session["cart"] = cart_value
+    response = redirect("/shop")
+    response.delete_cookie(GUEST_COOKIE)
+    return response
 
 
 @app.post("/logout", status_code=302, openapi_extra=form_contract())
 def logout(request: Request):
+    cart_value = request.session.get("cart", {})
     request.session.clear()
-    return redirect("/login")
+    request.session["cart"] = cart_value
+    return redirect("/shop")
 
 
 @app.get("/admin", dependencies=[Depends(access("admin"))])
 def dashboard(request: Request):
-    days = rows(request, query_file("dynamics"))
-    # Метрики и график периода используют один снимок агрегата.
-    inventory_mix = one(
-        request,
-        "SELECT coalesce(sum(available),0) AS available, coalesce(sum(reserved),0) AS reserved, coalesce(sum(sold),0) AS sold FROM v_stock",
-    )
-    metrics = {
-        "revenue": sum(r["revenue"] for r in days),
-        "paid": sum(r["paid"] for r in days),
-        "pending": one(request, "SELECT count(*) AS n FROM orders WHERE status='pending'")["n"],
-        "available": inventory_mix["available"],
-    }
-    recent = rows(request, "SELECT * FROM v_orders ORDER BY created_at DESC,id DESC LIMIT 6")
-    for r in recent:
-        r["created_label"] = r["created_at"].strftime("%d.%m · %H:%M")
-    stock = rows(
-        request,
-        "SELECT name||' · '||trunc(nominal)::text||' ₽' AS name,available FROM v_stock WHERE active ORDER BY available,id LIMIT 4",
-    )
-    today = one(request, "SELECT current_date AS d")["d"]
-    months = (
-        "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
-    )
-    return page(
-        request,
-        "dashboard.html",
-        "dashboard",
-        metrics=metrics,
-        inventory_mix=inventory_mix,
-        recent=recent,
-        stock=stock,
-        today_label=f"{today.day} {months[today.month-1]} {today.year}",
-        days=[dict(label=r["day"].strftime("%d.%m"), value=r["revenue"]) for r in days],
-    )
+    inventory_mix = one(request, "SELECT coalesce(sum(available),0) AS available, coalesce(sum(reserved),0) AS reserved, coalesce(sum(sold),0) AS sold FROM v_stock")
+    return page(request, "dashboard.html", "payments", inventory_mix=inventory_mix,
+                recent=rows(request, "SELECT * FROM v_orders WHERE status='pending' ORDER BY (submitted_at IS NOT NULL) DESC,id DESC LIMIT 8"),
+                topups=rows(request, "SELECT t.*,c.name AS customer FROM topups t JOIN customers c ON c.id=t.customer_id WHERE t.status IN ('pending','submitted') ORDER BY t.id DESC LIMIT 5"))

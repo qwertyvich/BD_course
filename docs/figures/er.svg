@@ -1,110 +1,326 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="634" viewBox="0 0 760 634" role="img" aria-labelledby="title desc">
-  <title id="title">Связи десяти предметных таблиц</title>
-  <desc id="desc">Стрелки ведут от родительской записи к зависимой. Подписи рядом со стрелками указывают количество дочерних записей для одного родителя.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1860" viewBox="0 0 1900 1860" role="img" aria-labelledby="title desc">
+  <title id="title">Полная ER-диаграмма: 13 таблиц, 67 атрибутов</title>
+  <desc id="desc">Сводный лист для увеличения. В записке модель разделена на три печатных листа.</desc>
   <defs>
     <marker id="end" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" viewBox="0 0 10 10">
       <path d="M 0 0 L 10 5 L 0 10 Z" fill="#536a63" />
     </marker>
   </defs>
-  <rect width="760" height="634" fill="white" />
-  <path d="M210 45 H278" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
-  <text x="244" y="36" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
-  <path d="M480 45 H548" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
-  <text x="514" y="36" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..1</text>
-  <path d="M379 103 V149" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
-  <text x="410" y="131" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">1..*</text>
-  <path d="M109 216 V295" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
-  <text x="139" y="268" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
-  <path d="M210 341 H244 V202 H278" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
-  <text x="245" y="188" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
-  <path d="M379 264 V295" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
-  <text x="409" y="287" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
-  <path d="M480 341 H548" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
-  <text x="514" y="332" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..1</text>
-  <path d="M109 386 V478" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
-  <text x="139" y="443" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
-  <path d="M210 521 H278" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
-  <text x="244" y="512" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
-  <path d="M379 478 V434" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
-  <text x="411" y="463" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
-  <rect x="8" y="12" width="202" height="67" fill="white" />
-  <rect x="8" y="12" width="202" height="34" fill="#e6efeb" />
-  <rect x="8" y="12" width="202" height="67" fill="none" stroke="#285347" stroke-width="1.7" />
-  <text x="19" y="36" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">customers</text>
-  <text x="18" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
-  <text x="70" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">id</text>
-  <rect x="278" y="12" width="202" height="91" fill="white" />
-  <rect x="278" y="12" width="202" height="34" fill="#e6efeb" />
-  <rect x="278" y="12" width="202" height="91" fill="none" stroke="#285347" stroke-width="1.7" />
-  <text x="289" y="36" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">orders</text>
-  <text x="288" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
-  <text x="340" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">id</text>
-  <text x="288" y="92" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
-  <text x="340" y="92" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">customer_id</text>
-  <rect x="548" y="12" width="202" height="67" fill="white" />
-  <rect x="548" y="12" width="202" height="34" fill="#e6efeb" />
-  <rect x="548" y="12" width="202" height="67" fill="none" stroke="#285347" stroke-width="1.7" />
-  <text x="559" y="36" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">payments</text>
-  <text x="558" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK/FK</text>
-  <text x="610" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">order_id</text>
-  <rect x="8" y="149" width="202" height="67" fill="white" />
-  <rect x="8" y="149" width="202" height="34" fill="#e6efeb" />
-  <rect x="8" y="149" width="202" height="67" fill="none" stroke="#285347" stroke-width="1.7" />
-  <text x="19" y="173" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">services</text>
-  <text x="18" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
-  <text x="70" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">id</text>
-  <rect x="278" y="149" width="202" height="115" fill="white" />
-  <rect x="278" y="149" width="202" height="34" fill="#e6efeb" />
-  <rect x="278" y="149" width="202" height="115" fill="none" stroke="#285347" stroke-width="1.7" />
-  <text x="289" y="173" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">items</text>
-  <text x="288" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
-  <text x="340" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">id</text>
-  <text x="288" y="229" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
-  <text x="340" y="229" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">order_id</text>
-  <text x="288" y="253" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
-  <text x="340" y="253" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">product_id</text>
-  <rect x="8" y="295" width="202" height="91" fill="white" />
-  <rect x="8" y="295" width="202" height="34" fill="#e6efeb" />
-  <rect x="8" y="295" width="202" height="91" fill="none" stroke="#285347" stroke-width="1.7" />
-  <text x="19" y="319" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">products</text>
-  <text x="18" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
-  <text x="70" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">id</text>
-  <text x="18" y="375" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
-  <text x="70" y="375" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">service_id</text>
-  <rect x="278" y="295" width="202" height="139" fill="white" />
-  <rect x="278" y="295" width="202" height="34" fill="#e6efeb" />
-  <rect x="278" y="295" width="202" height="139" fill="none" stroke="#285347" stroke-width="1.7" />
-  <text x="289" y="319" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">reservations</text>
-  <text x="288" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
-  <text x="340" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">id</text>
-  <text x="288" y="375" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
-  <text x="340" y="375" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">item_id</text>
-  <text x="288" y="399" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
-  <text x="340" y="399" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">code_id</text>
-  <text x="340" y="423" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">released_at</text>
-  <rect x="548" y="295" width="202" height="67" fill="white" />
-  <rect x="548" y="295" width="202" height="34" fill="#e6efeb" />
-  <rect x="548" y="295" width="202" height="67" fill="none" stroke="#285347" stroke-width="1.7" />
-  <text x="559" y="319" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">issues</text>
-  <text x="558" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK/FK</text>
-  <text x="610" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">reservation_id</text>
-  <rect x="8" y="478" width="202" height="91" fill="white" />
-  <rect x="8" y="478" width="202" height="34" fill="#e6efeb" />
-  <rect x="8" y="478" width="202" height="91" fill="none" stroke="#285347" stroke-width="1.7" />
-  <text x="19" y="502" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">batches</text>
-  <text x="18" y="534" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
-  <text x="70" y="534" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">id</text>
-  <text x="18" y="558" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
-  <text x="70" y="558" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">product_id</text>
-  <rect x="278" y="478" width="202" height="91" fill="white" />
-  <rect x="278" y="478" width="202" height="34" fill="#e6efeb" />
-  <rect x="278" y="478" width="202" height="91" fill="none" stroke="#285347" stroke-width="1.7" />
-  <text x="289" y="502" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172824">codes</text>
-  <text x="288" y="534" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
-  <text x="340" y="534" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">id</text>
-  <text x="288" y="558" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
-  <text x="340" y="558" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#172824">batch_id</text>
-  <text x="8" y="602" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#40534e">PK — первичный ключ. FK — внешний ключ.</text>
-  <text x="8" y="626" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#40534e">Стрелка ведёт к дочерней таблице. Кратность указана для одного родителя.</text>
+  <rect width="1900" height="1860" fill="white" />
+  <path d="M580 80 H620" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="600" y="67" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
+  <path d="M620 300 H600 V450 H300 V500" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="440" y="438" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
+  <path d="M300 672 V900" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="324" y="800" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
+  <path d="M1780 150 H1840 V570 H1780" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="1840" y="390" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
+  <path d="M620 270 H600 V580 H620" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="600" y="455" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
+  <path d="M1220 600 H1180" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="1200" y="587" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#40534e">1..*</text>
+  <path d="M1500 759 V900" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="1525" y="837" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#40534e">0..1</text>
+  <path d="M900 672 V900" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="925" y="800" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#40534e">0..1</text>
+  <path d="M580 980 H620" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="600" y="967" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
+  <path d="M900 1072 V1250" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="925" y="1170" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#40534e">0..1</text>
+  <path d="M1500 284 V400 H1860 V1370 H1780" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="1860" y="1160" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
+  <path d="M20 1360 H5 V800 H1500 V759" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="360" y="787" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
+  <path d="M580 1360 H600 V1150 H1500 V1250" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="1420" y="1140" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
+  <path d="M1780 1410 H1820 V1650 H1180" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="1500" y="1638" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#40534e">0..1</text>
+  <path d="M1220 700 H1200 V1600 H1180" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="1200" y="1550" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#40534e">0..1</text>
+  <path d="M1220 170 H1190 V1530 H900 V1560" fill="none" stroke="#536a63" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#end)" />
+  <text x="1190" y="1480" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#40534e">0..*</text>
+  <g data-table="services" data-reference="false">
+    <rect x="20" y="25" width="560" height="114" fill="white" />
+    <rect x="20" y="25" width="560" height="44" fill="#e6efeb" />
+    <rect x="20" y="25" width="560" height="114" fill="none" stroke="#285347" stroke-width="1.8" />
+    <text x="32" y="55" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#172824">services</text>
+    <text x="30" y="94" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+    <text x="89" y="94" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="id">id</text>
+    <text x="568" y="94" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="30" y="123" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">U1</text>
+    <text x="89" y="123" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="name">name</text>
+    <text x="568" y="123" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+  </g>
+  <g data-table="products" data-reference="false">
+    <rect x="620" y="25" width="560" height="375" fill="white" />
+    <rect x="620" y="25" width="560" height="44" fill="#e6efeb" />
+    <rect x="620" y="25" width="560" height="375" fill="none" stroke="#285347" stroke-width="1.8" />
+    <text x="632" y="55" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#172824">products</text>
+    <text x="630" y="94" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+    <text x="689" y="94" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="id">id</text>
+    <text x="1168" y="94" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="630" y="123" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">FK/U1</text>
+    <text x="689" y="123" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="service_id">service_id</text>
+    <text x="1168" y="123" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="630" y="152" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">U1</text>
+    <text x="689" y="152" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="nominal">nominal</text>
+    <text x="1168" y="152" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">numeric(12,2)</text>
+    <text x="630" y="181" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="689" y="181" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="price">price</text>
+    <text x="1168" y="181" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">numeric(12,2)</text>
+    <text x="630" y="210" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="689" y="210" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="active">active</text>
+    <text x="1168" y="210" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">boolean</text>
+    <text x="630" y="239" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="689" y="239" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="title">title</text>
+    <text x="1168" y="239" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+    <text x="630" y="268" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="689" y="268" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="description">description</text>
+    <text x="1168" y="268" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+    <text x="630" y="297" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">U1</text>
+    <text x="689" y="297" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="region">region</text>
+    <text x="1168" y="297" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+    <text x="630" y="326" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">U1</text>
+    <text x="689" y="326" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="currency">currency</text>
+    <text x="1168" y="326" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+    <text x="630" y="355" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="689" y="355" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="image_data">image_data ?</text>
+    <text x="1168" y="355" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bytea</text>
+    <text x="630" y="384" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="689" y="384" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="image_type">image_type ?</text>
+    <text x="1168" y="384" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+  </g>
+  <g data-table="customers" data-reference="false">
+    <rect x="1220" y="25" width="560" height="259" fill="white" />
+    <rect x="1220" y="25" width="560" height="44" fill="#e6efeb" />
+    <rect x="1220" y="25" width="560" height="259" fill="none" stroke="#285347" stroke-width="1.8" />
+    <text x="1232" y="55" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#172824">customers</text>
+    <text x="1230" y="94" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+    <text x="1289" y="94" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="id">id</text>
+    <text x="1768" y="94" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="1230" y="123" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="1289" y="123" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="name">name</text>
+    <text x="1768" y="123" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+    <text x="1230" y="152" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">U1</text>
+    <text x="1289" y="152" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="email">email ?</text>
+    <text x="1768" y="152" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+    <text x="1230" y="181" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="1289" y="181" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="password_hash">password_hash ?</text>
+    <text x="1768" y="181" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+    <text x="1230" y="210" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="1289" y="210" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="role">role</text>
+    <text x="1768" y="210" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+    <text x="1230" y="239" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">U2</text>
+    <text x="1289" y="239" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="guest_key_hash">guest_key_hash ?</text>
+    <text x="1768" y="239" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+    <text x="1230" y="268" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="1289" y="268" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="guest_expires_at">guest_expires_at ?</text>
+    <text x="1768" y="268" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">timestamptz</text>
+  </g>
+  <g data-table="batches" data-reference="false">
+    <rect x="20" y="500" width="560" height="172" fill="white" />
+    <rect x="20" y="500" width="560" height="44" fill="#e6efeb" />
+    <rect x="20" y="500" width="560" height="172" fill="none" stroke="#285347" stroke-width="1.8" />
+    <text x="32" y="530" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#172824">batches</text>
+    <text x="30" y="569" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+    <text x="89" y="569" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="id">id</text>
+    <text x="568" y="569" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="30" y="598" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+    <text x="89" y="598" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="product_id">product_id</text>
+    <text x="568" y="598" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="30" y="627" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="89" y="627" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="label">label</text>
+    <text x="568" y="627" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+    <text x="30" y="656" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="89" y="656" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="received_at">received_at</text>
+    <text x="568" y="656" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">timestamptz</text>
+  </g>
+  <g data-table="items" data-reference="false">
+    <rect x="620" y="500" width="560" height="172" fill="white" />
+    <rect x="620" y="500" width="560" height="44" fill="#e6efeb" />
+    <rect x="620" y="500" width="560" height="172" fill="none" stroke="#285347" stroke-width="1.8" />
+    <text x="632" y="530" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#172824">items</text>
+    <text x="630" y="569" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+    <text x="689" y="569" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="id">id</text>
+    <text x="1168" y="569" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="630" y="598" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+    <text x="689" y="598" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="order_id">order_id</text>
+    <text x="1168" y="598" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="630" y="627" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+    <text x="689" y="627" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="product_id">product_id</text>
+    <text x="1168" y="627" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="630" y="656" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="689" y="656" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="unit_price">unit_price</text>
+    <text x="1168" y="656" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">numeric(12,2)</text>
+  </g>
+  <g data-table="orders" data-reference="false">
+    <rect x="1220" y="500" width="560" height="259" fill="white" />
+    <rect x="1220" y="500" width="560" height="44" fill="#e6efeb" />
+    <rect x="1220" y="500" width="560" height="259" fill="none" stroke="#285347" stroke-width="1.8" />
+    <text x="1232" y="530" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#172824">orders</text>
+    <text x="1230" y="569" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+    <text x="1289" y="569" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="id">id</text>
+    <text x="1768" y="569" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="1230" y="598" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+    <text x="1289" y="598" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="customer_id">customer_id</text>
+    <text x="1768" y="598" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="1230" y="627" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="1289" y="627" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="status">status</text>
+    <text x="1768" y="627" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+    <text x="1230" y="656" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="1289" y="656" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="created_at">created_at</text>
+    <text x="1768" y="656" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">timestamptz</text>
+    <text x="1230" y="685" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="1289" y="685" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="expires_at">expires_at</text>
+    <text x="1768" y="685" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">timestamptz</text>
+    <text x="1230" y="714" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+    <text x="1289" y="714" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="card_id">card_id ?</text>
+    <text x="1768" y="714" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="1230" y="743" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="1289" y="743" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="submitted_at">submitted_at ?</text>
+    <text x="1768" y="743" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">timestamptz</text>
+  </g>
+  <g data-table="codes" data-reference="false">
+    <rect x="20" y="900" width="560" height="143" fill="white" />
+    <rect x="20" y="900" width="560" height="44" fill="#e6efeb" />
+    <rect x="20" y="900" width="560" height="143" fill="none" stroke="#285347" stroke-width="1.8" />
+    <text x="32" y="930" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#172824">codes</text>
+    <text x="30" y="969" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+    <text x="89" y="969" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="id">id</text>
+    <text x="568" y="969" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="30" y="998" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+    <text x="89" y="998" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="batch_id">batch_id</text>
+    <text x="568" y="998" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="30" y="1027" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">U1</text>
+    <text x="89" y="1027" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="token">token</text>
+    <text x="568" y="1027" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+  </g>
+  <g data-table="reservations" data-reference="false">
+    <rect x="620" y="900" width="560" height="172" fill="white" />
+    <rect x="620" y="900" width="560" height="44" fill="#e6efeb" />
+    <rect x="620" y="900" width="560" height="172" fill="none" stroke="#285347" stroke-width="1.8" />
+    <text x="632" y="930" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#172824">reservations</text>
+    <text x="630" y="969" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+    <text x="689" y="969" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="id">id</text>
+    <text x="1168" y="969" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="630" y="998" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">FK/U1</text>
+    <text x="689" y="998" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="item_id">item_id</text>
+    <text x="1168" y="998" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="630" y="1027" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+    <text x="689" y="1027" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="code_id">code_id</text>
+    <text x="1168" y="1027" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="630" y="1056" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="689" y="1056" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="released_at">released_at ?</text>
+    <text x="1168" y="1056" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">timestamptz</text>
+  </g>
+  <g data-table="payments" data-reference="false">
+    <rect x="1220" y="900" width="560" height="172" fill="white" />
+    <rect x="1220" y="900" width="560" height="44" fill="#e6efeb" />
+    <rect x="1220" y="900" width="560" height="172" fill="none" stroke="#285347" stroke-width="1.8" />
+    <text x="1232" y="930" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#172824">payments</text>
+    <text x="1230" y="969" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">PK/FK</text>
+    <text x="1289" y="969" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="order_id">order_id</text>
+    <text x="1768" y="969" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="1230" y="998" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="1289" y="998" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="amount">amount</text>
+    <text x="1768" y="998" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">numeric(14,2)</text>
+    <text x="1230" y="1027" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="1289" y="1027" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="paid_at">paid_at</text>
+    <text x="1768" y="1027" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">timestamptz</text>
+    <text x="1230" y="1056" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="1289" y="1056" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="method">method</text>
+    <text x="1768" y="1056" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+  </g>
+  <g data-table="payment_cards" data-reference="false">
+    <rect x="20" y="1250" width="560" height="230" fill="white" />
+    <rect x="20" y="1250" width="560" height="44" fill="#e6efeb" />
+    <rect x="20" y="1250" width="560" height="230" fill="none" stroke="#285347" stroke-width="1.8" />
+    <text x="32" y="1280" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#172824">payment_cards</text>
+    <text x="30" y="1319" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+    <text x="89" y="1319" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="id">id</text>
+    <text x="568" y="1319" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="30" y="1348" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="89" y="1348" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="label">label</text>
+    <text x="568" y="1348" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+    <text x="30" y="1377" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="89" y="1377" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="bank">bank</text>
+    <text x="568" y="1377" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+    <text x="30" y="1406" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="89" y="1406" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="recipient">recipient</text>
+    <text x="568" y="1406" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+    <text x="30" y="1435" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="89" y="1435" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="number">number</text>
+    <text x="568" y="1435" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+    <text x="30" y="1464" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="89" y="1464" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="active">active</text>
+    <text x="568" y="1464" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">boolean</text>
+  </g>
+  <g data-table="issues" data-reference="false">
+    <rect x="620" y="1250" width="560" height="114" fill="white" />
+    <rect x="620" y="1250" width="560" height="44" fill="#e6efeb" />
+    <rect x="620" y="1250" width="560" height="114" fill="none" stroke="#285347" stroke-width="1.8" />
+    <text x="632" y="1280" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#172824">issues</text>
+    <text x="630" y="1319" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">PK/FK</text>
+    <text x="689" y="1319" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="reservation_id">reservation_id</text>
+    <text x="1168" y="1319" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="630" y="1348" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="689" y="1348" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="issued_at">issued_at</text>
+    <text x="1168" y="1348" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">timestamptz</text>
+  </g>
+  <g data-table="topups" data-reference="false">
+    <rect x="1220" y="1250" width="560" height="259" fill="white" />
+    <rect x="1220" y="1250" width="560" height="44" fill="#e6efeb" />
+    <rect x="1220" y="1250" width="560" height="259" fill="none" stroke="#285347" stroke-width="1.8" />
+    <text x="1232" y="1280" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#172824">topups</text>
+    <text x="1230" y="1319" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+    <text x="1289" y="1319" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="id">id</text>
+    <text x="1768" y="1319" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="1230" y="1348" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+    <text x="1289" y="1348" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="customer_id">customer_id</text>
+    <text x="1768" y="1348" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="1230" y="1377" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+    <text x="1289" y="1377" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="card_id">card_id</text>
+    <text x="1768" y="1377" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="1230" y="1406" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="1289" y="1406" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="amount">amount</text>
+    <text x="1768" y="1406" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">numeric(12,2)</text>
+    <text x="1230" y="1435" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="1289" y="1435" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="status">status</text>
+    <text x="1768" y="1435" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">text</text>
+    <text x="1230" y="1464" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="1289" y="1464" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="created_at">created_at</text>
+    <text x="1768" y="1464" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">timestamptz</text>
+    <text x="1230" y="1493" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="1289" y="1493" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="confirmed_at">confirmed_at ?</text>
+    <text x="1768" y="1493" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">timestamptz</text>
+  </g>
+  <g data-table="wallet_entries" data-reference="false">
+    <rect x="620" y="1560" width="560" height="230" fill="white" />
+    <rect x="620" y="1560" width="560" height="44" fill="#e6efeb" />
+    <rect x="620" y="1560" width="560" height="230" fill="none" stroke="#285347" stroke-width="1.8" />
+    <text x="632" y="1590" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#172824">wallet_entries</text>
+    <text x="630" y="1629" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">PK</text>
+    <text x="689" y="1629" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="id">id</text>
+    <text x="1168" y="1629" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="630" y="1658" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">FK</text>
+    <text x="689" y="1658" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="customer_id">customer_id</text>
+    <text x="1168" y="1658" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="630" y="1687" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="689" y="1687" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="amount">amount</text>
+    <text x="1168" y="1687" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">numeric(14,2)</text>
+    <text x="630" y="1716" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">FK/U2</text>
+    <text x="689" y="1716" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="topup_id">topup_id ?</text>
+    <text x="1168" y="1716" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="630" y="1745" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e">FK/U1</text>
+    <text x="689" y="1745" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="order_id">order_id ?</text>
+    <text x="1168" y="1745" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">bigint</text>
+    <text x="630" y="1774" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#40534e" />
+    <text x="689" y="1774" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#172824" data-column="created_at">created_at</text>
+    <text x="1168" y="1774" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="end" fill="#40534e">timestamptz</text>
+  </g>
+  <text x="20" y="1795" font-family="Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#40534e">PK — первичный ключ; FK — внешний; U1/U2 — группы UNIQUE одной таблицы.</text>
+  <text x="20" y="1823" font-family="Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#40534e">? — допускается NULL. Пунктирная рамка — ссылка на другой лист модели.</text>
+  <text x="20" y="1851" font-family="Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#40534e">Стрелки: родитель → дочерняя таблица; подпись — число дочерних записей.</text>
+  <text x="1040" y="1824" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#172824">Печатные листы: er-catalog.svg, er-sales.svg, er-finance.svg.</text>
 </svg>

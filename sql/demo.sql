@@ -10,17 +10,27 @@ FROM generate_series(1,38)n CROSS JOIN (VALUES (ARRAY[
  'Тимур Нуриев','Ксения Соловьёва','Фёдор Дроздов','Ева Калинина','Глеб Ершов','Людмила Фомина',
  'Артём Макаров','Таисия Белова','Леонид Громов','Валерия Сафонова','Пётр Филатов',
  'Майя Горина','Борис Гусев','Нина Зотова'])) AS people(names);
-INSERT INTO services(name) VALUES ('Линия'),('Переплёт'),('Кадр'),('Форма'),('Нота'),('Маяк');
-INSERT INTO products(service_id,nominal,price)
-SELECT s.id,d.value,d.value * CASE WHEN s.id=2 THEN 0.95 ELSE 1 END
-FROM services s CROSS JOIN (VALUES (1000),(3000)) d(value) ORDER BY s.id,d.value;
+INSERT INTO services(name) VALUES ('Apple'),('PlayStation'),('Xbox'),('Steam'),('Roblox'),('Netflix');
+INSERT INTO products(service_id,nominal,price,title,region,currency,description)
+SELECT s.id,d.nominal,d.price,s.name||' Gift Card · '||d.nominal::text||' '||d.currency,
+ d.region,d.currency,'Демонстрационный сертификат. Проверьте регион аккаунта перед активацией. Коды учебные, без реальной стоимости.'
+FROM services s JOIN (VALUES
+ ('Apple',10,1290,'USD','США'),('Apple',25,2990,'USD','США'),
+ ('PlayStation',1000,1190,'INR','Индия'),('PlayStation',2000,2290,'INR','Индия'),
+ ('Xbox',100,349,'TRY','Турция'),('Xbox',300,949,'TRY','Турция'),
+ ('Steam',1000,1190,'RUB','Россия'),('Steam',3000,3390,'RUB','Россия'),
+ ('Roblox',10,1490,'USD','США'),('Roblox',25,3490,'USD','США'),
+ ('Netflix',100,399,'TRY','Турция'),('Netflix',250,999,'TRY','Турция')
+) AS d(brand,nominal,price,currency,region) ON d.brand=s.name ORDER BY s.id,d.nominal;
+INSERT INTO payment_cards(label,bank,recipient,number)
+VALUES('Учебные реквизиты. Реальные переводы не выполняются.','Демо-банк','Учебный магазин','0000000000000000');
 INSERT INTO batches(product_id,label,received_at)
 SELECT id,'Стартовая поставка',current_date-40 FROM products;
 INSERT INTO codes(batch_id,token)
 SELECT b.id,'DEMO-'||lpad(b.id::text,2,'0')||'-'||lpad(n::text,5,'0')
 FROM batches b CROSS JOIN LATERAL generate_series(1, CASE WHEN b.id=12 THEN 0 WHEN b.id IN (2,5) THEN 26 ELSE 110 END)n;
-INSERT INTO orders(customer_id,status,created_at,expires_at)
-SELECT CASE WHEN n%9=0 THEN 2 ELSE 3+(n%35) END,'pending',t,t+interval '30 minutes'
+INSERT INTO orders(customer_id,status,created_at,expires_at,card_id)
+SELECT CASE WHEN n%9=0 THEN 2 ELSE 3+(n%35) END,'pending',t,t+interval '30 minutes',1
 FROM generate_series(1,278)n CROSS JOIN LATERAL (SELECT
 CASE WHEN n>272 THEN now()-interval '15 seconds'*(278-n)
 ELSE (current_date - ((273-n)/10+1))::timestamptz + interval '9 hours' + interval '23 minutes'*(n%10) END AS t) d;
@@ -41,4 +51,6 @@ INSERT INTO issues(reservation_id,issued_at) SELECT r.id,p.paid_at FROM reservat
 UPDATE orders o SET status='paid' FROM payments p WHERE p.order_id=o.id;
 -- После исторических продаж для одного номинала введена новая розничная цена.
 UPDATE products SET price=price-50 WHERE id=3;
+SELECT confirm_topup(create_topup(2,1500),1500);
+SELECT create_topup(2,750);
 SELECT refresh_sales();

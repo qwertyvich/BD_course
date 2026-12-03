@@ -10,3 +10,11 @@ GRANT USAGE ON SEQUENCE services_id_seq,products_id_seq TO store_app;
 GRANT EXECUTE ON FUNCTION place_order(bigint,bigint[]),confirm_order(bigint,numeric),close_order(bigint,text),
  import_codes(bigint,text,text[]),buyer_codes(bigint,bigint),refresh_sales() TO store_app;
 GRANT EXECUTE ON FUNCTION register_buyer(text,text,text) TO store_app;
+GRANT EXECUTE ON FUNCTION create_guest_buyer(text) TO store_app;
+GRANT SELECT,INSERT,UPDATE,DELETE ON payment_cards TO store_app;
+GRANT USAGE ON SEQUENCE payment_cards_id_seq TO store_app;
+GRANT SELECT ON topups,wallet_entries,v_wallet_balances TO store_app;
+GRANT EXECUTE ON FUNCTION register_guest_buyer(text,text,text,text),
+ prepare_transfer(bigint),submit_order_payment(bigint),reject_order_payment(bigint),
+ create_topup(bigint,numeric),submit_topup(bigint),confirm_topup(bigint,numeric),reject_topup(bigint),
+ pay_from_wallet(bigint,bigint) TO store_app;
