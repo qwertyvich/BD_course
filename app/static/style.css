@@ -296,7 +296,7 @@ main {
 }
 .market-banner {
   display:flex;
-  align-items:center;
+  align-items:flex-start;
   min-height:160px;
   background:var(--hero);
   border-radius:24px;
@@ -309,17 +309,11 @@ main {
   z-index:1
 }
 .market-banner h1 {
-  font-size:1.65rem;
-  line-height:1.16;
+  font-size:1.125rem;
+  line-height:1.35;
   font-weight:600;
-  letter-spacing:-.8px;
-  max-width:250px
-}
-.market-banner p {
-  color:#53613e;
-  font-size:.875rem;
-  margin-top:10px;
-  line-height:1.5
+  letter-spacing:-.3px;
+  white-space:nowrap
 }
 .market-banner>img {
   position:absolute;
@@ -1338,16 +1332,13 @@ pre {
     padding:18px
   }
   .market-banner h1 {
-    font-size:1.5rem
+    font-size:1rem
   }
   .market-banner>img {
     width:135px;
     height:135px;
     right:-7px;
     bottom:6px
-  }
-  .market-banner p {
-    max-width:220px
   }
   .products {
     gap:10px
@@ -1405,12 +1396,6 @@ pre {
     width:120px;
     height:120px;
     right:-18px
-  }
-  .market-banner p {
-    font-size:.875rem
-  }
-  .market-banner h1 {
-    font-size:1.4rem
   }
   .product-price {
     flex-wrap:wrap
