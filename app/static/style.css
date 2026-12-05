@@ -222,7 +222,8 @@ main {
 }
 .nav-main {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(0,1fr);
   height:70px;
   padding:5px;
   background:#fffffff5;

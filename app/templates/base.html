@@ -5,13 +5,13 @@
 <div class="app-frame"><div class="app-scroll">
 <header class="topbar"><a class="wordmark" href="{{ '/admin' if admin else '/shop' }}" aria-label="фиКУС — на главную"><img class="ficus-mark" src="/static/ficus-mascot.png" alt="" width="54" height="54"><span>фиКУС<small>цифровой маркет</small></span></a><div class="topbar-actions">{% if user %}<span class="identity">{{ 'Администратор' if admin else user.name.split(' ')[0] }}</span><form action="/logout" method="post">{{ token(csrf_token) }}<button class="icon-button" aria-label="Выйти" title="Выйти">{{ icon('logout') }}</button></form>{% else %}<a class="button secondary small-button" href="/login">Войти</a>{% endif %}</div></header>
 <main id="content">{% for message in flashes %}<div class="notice" role="status">{{ icon('check') }}<span>{{ message }}</span></div>{% endfor %}{% block content %}{% endblock %}
-<footer class="app-footer">{% if admin %}<a href="/admin/inventory">Склад кодов</a><a href="/admin/audit">Журнал изменений</a><a href="/shop">Магазин</a>{% else %}<span>Учебный магазин · демонстрационные коды</span>{% endif %}</footer></main>
+{% if admin %}<footer class="app-footer"><a href="/admin/inventory">Склад кодов</a><a href="/admin/audit">Журнал изменений</a><a href="/shop">Магазин</a></footer>{% endif %}</main>
 </div>
 <nav class="bottom-nav" aria-label="Основная навигация"><div class="nav-main {% if admin %}admin-nav{% endif %}">
 {% if admin %}{% set links=[('/admin/catalog','Товары','catalog',active in ['catalog','inventory']),('/admin','Оплаты','paid',active in ['payments','orders']),('/admin/cards','Реквизиты','wallet',active=='cards'),('/admin/reports','Отчёты','reports',active in ['reports','audit'])] %}
 {% elif user %}{% set links=[('/shop','Каталог','shop',active=='shop'),('/orders','Покупки','orders',active=='my-orders'),('/balance','Баланс','wallet',active=='balance')] %}
-{% elif guest_customer %}{% set links=[('/shop','Каталог','shop',active=='shop'),('/orders','Покупки','orders',active=='my-orders'),('/login','Войти','user',request.url.path=='/login')] %}
-{% else %}{% set links=[('/shop','Каталог','shop',active=='shop'),('/login','Войти','user',request.url.path=='/login'),('/register','Регистрация','plus',request.url.path=='/register')] %}{% endif %}
+{% elif guest_customer %}{% set links=[('/shop','Каталог','shop',active=='shop'),('/orders','Покупки','orders',active=='my-orders'),('/login','Войти','user',request.url.path in ['/login','/register'])] %}
+{% else %}{% set links=[('/shop','Каталог','shop',active=='shop'),('/login','Войти','user',request.url.path in ['/login','/register'])] %}{% endif %}
 {% for url,name,symbol,selected in links %}<a href="{{ url }}" class="{{ 'active' if selected }}" {% if selected %}aria-current="page"{% endif %}>{{ icon(symbol) }}<span>{{ name }}</span></a>{% endfor %}</div>
 {% if admin %}<a class="nav-cart" href="/shop" aria-label="Открыть магазин">{{ icon('shop') }}</a>{% else %}<a class="nav-cart {{ 'selected' if active=='cart' }}" href="/cart" aria-label="Корзина, {{ cart_count }} товаров">{{ icon('bag') }}{% if cart_count %}<b>{{ cart_count }}</b>{% endif %}</a>{% endif %}</nav></div>
 </body></html>
