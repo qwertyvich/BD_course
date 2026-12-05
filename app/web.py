@@ -31,7 +31,7 @@ from app.common import (
 from app.db import ROOT, query_file
 
 app = FastAPI(
-    title="фиКУС · цифровые подарочные сертификаты",
+    title="CifMarket · цифровые подарочные сертификаты",
     default_response_class=HTMLResponse,
     dependencies=[Depends(check_form, scope="function"), Depends(transaction, scope="function")],
 )
