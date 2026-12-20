@@ -34,26 +34,19 @@ docker compose ps -a
 ## Материалы работы
 
 - [Пояснительная записка, PDF](docs/note.pdf) и [DOCX](docs/note.docx).
-- [Полная ER-диаграмма](docs/figures/er.svg). Печатные листы: [каталог и склад](docs/figures/er-catalog.svg), [заказы и выдача](docs/figures/er-sales.svg), [переводы и баланс](docs/figures/er-finance.svg).
-- [Результаты испытаний](docs/testing/README.md).
-- [Исследование производительности](docs/performance/README.md) и [планы выполнения](docs/performance/results.json).
 
-В `app` находятся обработчики и шаблоны, в `sql/migrations` — схема и бизнес-функции, в `sql/queries` — девять запросов чтения. `sql/demo.sql` содержит первоначальные данные; `tests` — автоматизированные проверки.
+В пояснительной записке представлены ER-диаграммы, результаты испытаний и исследования производительности.
 
-## Проверки
+В `app` находятся обработчики и шаблоны, в `sql/migrations` — схема и бизнес-функции, в `sql/queries` — девять запросов чтения. `sql/demo.sql` содержит первоначальные данные.
+
+## Исследование производительности
 
 ```sh
-# Интеграционные проверки в отдельных временных базах
-docker compose run --rm init python -m unittest discover -s tests -v
-
-# Конкурентный доступ к последнему коду
-docker compose run --rm init python -m unittest discover -s tests -k ConcurrencyTests -v
-
 # Сравнение трёх запросов до и после индексации на 100000 заказов
 docker compose run --rm init python -m scripts.benchmark --rows 100000
 ```
 
-Тесты и исследование создают отдельные базы и удаляют их после завершения. Приложение использует роль `store_app`; её права заданы в `sql/privileges.sql`.
+Исследование выполняется в отдельной временной базе. Приложение использует роль `store_app`; её права заданы в `sql/privileges.sql`.
 
 ## Остановка и диагностика
 

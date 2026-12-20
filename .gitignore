@@ -13,9 +13,11 @@ docs/document-validation.json
 # Local preparation and document-generation files
 /docs/requirements.md
 /docs/source/
-/docs/figures/build.py
-/docs/figures/schema.json
-/docs/screenshots/*.png
+/docs/figures/
+/docs/performance/
+/docs/screenshots/
+/docs/testing/
+/tests/
 /scripts/build_documents.py
 /scripts/capture_screens.py
 /scripts/export_schema.py
