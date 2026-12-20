@@ -20,3 +20,5 @@ docs/document-validation.json
 /scripts/capture_screens.py
 /scripts/export_schema.py
 /requirements-docs.txt
+
+/sql/migrations_explain/
