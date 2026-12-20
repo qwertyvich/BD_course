@@ -314,6 +314,44 @@ class WebTests(unittest.TestCase):
         self.assertEqual(1, value(self.owner, "SELECT count(*) FROM customers WHERE guest_key_hash IS NOT NULL"))
         self.assertEqual(1, value(self.owner, "SELECT count(DISTINCT customer_id) FROM orders"))
 
+    def test_async_cart_keeps_stock_checks_and_form_fallback(self):
+        _, pid, _ = self.create_product()
+        self.import_csv(pid, "code\nASYNC-ONE\nASYNC-TWO\n")
+        self.buyer.headers["accept"] = "application/json"
+        added = self.submit(self.buyer, "/shop", "/cart/add", product_id=pid)
+        self.assertEqual(200, added.status_code)
+        self.assertEqual(1, added.json()["cart_count"])
+        self.assertNotIn("location", added.headers)
+        self.assertEqual(1, self.buyer.get("/cart").context["cart_count"])
+        shortage = self.submit(self.buyer, "/shop", "/cart/add", product_id=pid, quantity="2")
+        self.assertEqual(409, shortage.status_code)
+        self.assertIn("недостаточно", shortage.json()["message"])
+        self.assertEqual(1, self.buyer.get("/cart").context["cart_count"])
+        self.buyer.headers.pop("accept")
+        normal = self.submit(self.buyer, "/shop", "/cart/add", product_id=pid)
+        self.assertEqual((302, "/shop"), (normal.status_code, normal.headers["location"]))
+        self.assertEqual(2, self.buyer.get("/cart").context["cart_count"])
+
+    def test_async_cart_rejects_bad_csrf_role_and_quantity_limit(self):
+        _, pid, _ = self.create_product()
+        self.import_csv(pid, "code\n" + "\n".join(f"ASYNC-{n:03}" for n in range(25)) + "\n")
+        self.buyer.headers["accept"] = "application/json"
+        self.buyer.get("/shop")
+        missing_token = self.buyer.post("/cart/add", data={"product_id": pid})
+        self.assertEqual(400, missing_token.status_code)
+        self.assertIn("устарела", missing_token.json()["message"])
+        self.assertEqual(0, self.buyer.get("/cart").context["cart_count"])
+        added = self.submit(self.buyer, "/shop", "/cart/add", product_id=pid, quantity="20")
+        self.assertEqual(20, added.json()["cart_count"])
+        limit = self.submit(self.buyer, "/shop", "/cart/add", product_id=pid)
+        self.assertEqual(400, limit.status_code)
+        self.assertIn("20", limit.json()["message"])
+        self.assertEqual(20, self.buyer.get("/cart").context["cart_count"])
+        self.admin.headers["accept"] = "application/json"
+        forbidden = self.submit(self.admin, "/shop", "/cart/add", product_id=pid)
+        self.assertEqual(403, forbidden.status_code)
+        self.assertIn("прав", forbidden.json()["message"])
+
     def test_cart_uses_database_price_and_product_image_upload(self):
         import base64
         _, pid, _ = self.create_product()

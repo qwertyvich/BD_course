@@ -362,5 +362,31 @@
   "guest_issuance": true,
   "wallet_issuance": true,
   "foreign_order_status": 404,
-  "isolated_database": true
+  "isolated_database": true,
+  "async_cart": [
+    {
+      "width": 1440,
+      "navigation_unchanged": true,
+      "scroll_preserved": true,
+      "rapid_additions_preserved": true,
+      "error_without_navigation": true
+    },
+    {
+      "width": 390,
+      "navigation_unchanged": true,
+      "scroll_preserved": true,
+      "rapid_additions_preserved": true,
+      "error_without_navigation": true
+    },
+    {
+      "width": 320,
+      "navigation_unchanged": true,
+      "scroll_preserved": true,
+      "rapid_additions_preserved": true,
+      "error_without_navigation": true
+    }
+  ],
+  "async_product": true,
+  "cart_navigation_waits": true,
+  "no_javascript_cart": true
 }

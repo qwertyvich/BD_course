@@ -6,7 +6,7 @@ from decimal import Decimal
 
 import psycopg
 from fastapi import FastAPI, Depends, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from starlette.exceptions import HTTPException
 from starlette.middleware.sessions import SessionMiddleware
 from starlette.staticfiles import StaticFiles
@@ -81,6 +81,8 @@ def database_error(request: Request, exc):
     msg = exc.diag.message_primary if exc.sqlstate == "P0001" else messages.get(exc.sqlstate)
     if not msg:
         logging.exception("Ошибка PostgreSQL")
+    if "application/json" in request.headers.get("accept", ""):
+        return JSONResponse({"message": msg or "База данных временно недоступна."}, status_code=409 if msg else 503)
     return page(
         request,
         "error.html",
@@ -99,6 +101,8 @@ def http_error(request: Request, exc):
         404: "Запись или страница не найдена.",
         413: "Файл слишком большой. Изображение — до 2 МиБ, форма — до 3 МиБ.",
     }
+    if "application/json" in request.headers.get("accept", ""):
+        return JSONResponse({"message": fallback.get(exc.status_code, exc.detail)}, status_code=exc.status_code)
     return page(
         request,
         "error.html",

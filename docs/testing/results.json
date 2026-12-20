@@ -1,10 +1,20 @@
 {
-  "checked_at": "2026-12-04T01:39:08.595729+03:00",
-  "tests": 29,
+  "checked_at": "2026-12-20T13:48:34.044728+03:00",
+  "tests": 31,
   "failures": 0,
-  "seconds": 5.156,
+  "seconds": 6.015,
   "database": "PostgreSQL 17 in Docker, separate database per test",
   "checks": [
+    {
+      "name": "test_async_cart_keeps_stock_checks_and_form_fallback",
+      "location": "test_http.WebTests.test_async_cart_keeps_stock_checks_and_form_fallback",
+      "status": "passed"
+    },
+    {
+      "name": "test_async_cart_rejects_bad_csrf_role_and_quantity_limit",
+      "location": "test_http.WebTests.test_async_cart_rejects_bad_csrf_role_and_quantity_limit",
+      "status": "passed"
+    },
     {
       "name": "test_cart_uses_database_price_and_product_image_upload",
       "location": "test_http.WebTests.test_cart_uses_database_price_and_product_image_upload",
@@ -63,6 +73,11 @@
     {
       "name": "test_last_code_first_rolls_back",
       "location": "test_model.ConcurrencyTests.test_last_code_first_rolls_back",
+      "status": "passed"
+    },
+    {
+      "name": "test_lock_timeout_rolls_back_and_connection_can_retry",
+      "location": "test_model.ConcurrencyTests.test_lock_timeout_rolls_back_and_connection_can_retry",
       "status": "passed"
     },
     {
@@ -143,11 +158,6 @@
     {
       "name": "test_wallet_sale_and_insufficient_funds_are_atomic",
       "location": "test_wallet.WalletTests.test_wallet_sale_and_insufficient_funds_are_atomic",
-      "status": "passed"
-    },
-    {
-      "name": "test_lock_timeout_rolls_back_and_connection_can_retry",
-      "location": "test_model.ConcurrencyTests",
       "status": "passed"
     }
   ]

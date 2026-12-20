@@ -2,6 +2,7 @@
 from decimal import Decimal
 
 from fastapi import APIRouter, Depends, Request
+from fastapi.responses import JSONResponse
 from app.common import abort, access, flash, form_contract, integer, one, page, redirect, rows
 
 router = APIRouter(dependencies=[Depends(access("buyer", allow_guest=True))])
@@ -23,7 +24,10 @@ def cart(request: Request):
                 card_available=bool(one(request, "SELECT id FROM payment_cards WHERE active LIMIT 1")))
 
 
-@router.post("/cart/add", status_code=302, openapi_extra=form_contract("product_id", "quantity", required=("product_id",)))
+@router.post("/cart/add", status_code=302,
+             responses={200: {"description": "Корзина обновлена: Accept application/json",
+                              "content": {"application/json": {"example": {"cart_count": 1, "message": "Товар добавлен в корзину."}}}}},
+             openapi_extra=form_contract("product_id", "quantity", required=("product_id",)))
 def add(request: Request):
     pid = integer(request.state.form.get("product_id"))
     qty = integer(request.state.form.get("quantity", "1"), 1, 20)
@@ -37,6 +41,8 @@ def add(request: Request):
         abort(409, "На складе недостаточно кодов этого товара.")
     cart[str(pid)] = cart.get(str(pid), 0) + qty
     request.session["cart"] = cart
+    if "application/json" in request.headers.get("accept", ""):
+        return JSONResponse({"cart_count": sum(cart.values()), "message": "Товар добавлен в корзину."})
     flash(request, "Товар добавлен в корзину.")
     return redirect("/shop")
 
