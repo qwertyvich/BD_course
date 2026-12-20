@@ -78,10 +78,12 @@ def populate(conn, row_count):
 
 def run_benchmark(conn, row_count, repetitions):
     migrate(conn)
+    print(f"Подготовка {row_count:,} заказов...".replace(",", " "), flush=True)
     params = populate(conn, row_count)
     conn.commit()
     conn.autocommit = True
     conn.execute("VACUUM (ANALYZE)")
+    print("Измерение запросов до и после индексов...", flush=True)
     version = conn.execute("SELECT version() AS value").fetchone()["value"]
     settings = conn.execute(
         "SELECT name, setting, unit FROM pg_settings WHERE name IN "
@@ -91,6 +93,10 @@ def run_benchmark(conn, row_count, repetitions):
     counts = {}
     for table in (
         "customers",
+        "services",
+        "products",
+        "batches",
+        "codes",
         "orders",
         "items",
         "reservations",
@@ -141,114 +147,44 @@ def run_benchmark(conn, row_count, repetitions):
 
 def report(stats):
     runs = stats["measurements"]
-    lines = [
-        "# Исследование планов PostgreSQL",
+    repetitions = len(runs["before"]["customer_history"]["times_ms"])
+    lines = ["\nНабор данных (строк)"]
+    counts = [f"{name}: {count:,}".replace(",", " ") for name, count in stats["counts"].items()]
+    for i in range(0, len(counts), 3):
+        lines.append(" | ".join(counts[i:i + 3]))
+    lines.append("Состояния: " + " | ".join(
+        f"{row['status']} {row['n']:,}".replace(",", " ")
+        for row in stats["distribution"]
+    ))
+    lines.extend([
         "",
-        "Каждый эксперимент создаёт отдельную базу, применяет миграции приложения и "
-        "загружает одни и те же записи для обоих замеров. Статистика таблиц собрана "
-        "командой VACUUM (ANALYZE). Ограничения и их индексы действуют в обоих вариантах. "
-        "Между вариантами меняются только три индекса миграции 004.",
-        "",
-        stats["postgresql"],
-        "",
-        "В генераторе один заказ содержит один сертификат. На каждый заказ создаются позиция и резерв, "
-        "оплаченным заказам соответствуют платёж и выдача. Триггеры формируют журнал при загрузке. "
-        "Модельная очередь включает 180 последних заказов в ожидании, часть из них уже достигла срока. "
-        "Срез зафиксирован на 4 декабря 2026 г., 09:00 UTC. Это делает состав очереди независимым от часов компьютера.",
-        "",
-        "Количество записей по таблицам",
-        "",
-        "| Таблица | Строк |",
-        "| --- | ---: |",
-        *[f"| {key} | {value:,} |".replace(",", " ") for key, value in stats["counts"].items()],
-        "",
-        "Состояния заказов",
-        "",
-        *[f"- {row['status']} — {row['n']}." for row in stats["distribution"]],
-        "",
-        "После прогрева измеряется только Execution Time из EXPLAIN (ANALYZE, BUFFERS). "
-        f"Для каждой пары «запрос и фаза» выполнено {len(runs['before']['customer_history']['times_ms'])} повторов. "
-        "В таблице приведены их медианы. Сравнение строк до и после индексирования "
-        "проверяется программно. Для каждой медианы сохранён ближайший по времени полный план. "
-        "Shared Hit Blocks учитывает обращения к блокам в разделяемом буферном кеше. "
-        "Значения взяты у корневого узла и включают потомков.",
-        "",
-        "| Запрос | Строк выдано | До, мс | После, мс | До, hit / read | После, hit / read |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
-    ]
-    for key, title in QUERIES.items():
-        base, indexed = runs["before"][key], runs["after"][key]
-
-        def buffers(entry):
-            root = entry["plan"]["Plan"]
-            return f"{root['Shared Hit Blocks']} / {root['Shared Read Blocks']}"
-
+        f"Замеров: {repetitions}. Медиана Execution Time. Результаты совпадают.",
+        f"{'Запрос':<18} {'Строк':>6} {'До, мс':>9} {'После, мс':>10} "
+        f"{'hit/read до':>13} {'hit/read после':>15}",
+    ])
+    for key in QUERIES:
+        before, after = runs["before"][key], runs["after"][key]
+        old_plan = before["plan"]["Plan"]
+        new_plan = after["plan"]["Plan"]
+        old_buffers = f"{old_plan['Shared Hit Blocks']}/{old_plan['Shared Read Blocks']}"
+        new_buffers = f"{new_plan['Shared Hit Blocks']}/{new_plan['Shared Read Blocks']}"
         lines.append(
-            f"| {title} | {indexed['rows']} | {base['median_ms']:.3f} | "
-            f"{indexed['median_ms']:.3f} | {buffers(base)} | {buffers(indexed)} |"
+            f"{key:<18} {after['rows']:>6} {before['median_ms']:>9.3f} "
+            f"{after['median_ms']:>10.3f} {old_buffers:>13} {new_buffers:>15}"
         )
-    lines.extend(["", "## Характер планов", ""])
-    for key, title in QUERIES.items():
-        outlines = []
-        for phase in ("before", "after"):
-            tree = runs[phase][key]["plan"]["Plan"]
-            outlines.append(
-                " → ".join(
-                    node["Node Type"]
-                    + (" (" + node["Index Name"] + ")" if "Index Name" in node else "")
-                    for node in nodes(tree)
-                )
+    lines.extend(["", "Планы выполнения:"])
+    for key in QUERIES:
+        lines.append(key)
+        for phase, label in (("before", "  До:    "), ("after", "  После: ")):
+            plan = runs[phase][key]["plan"]["Plan"]
+            outline = " → ".join(
+                node["Node Type"] + (f" ({node['Index Name']})" if "Index Name" in node else "")
+                for node in nodes(plan)
             )
-        lines.append(f"- **{title}.** До индексирования — {outlines[0]}. После — {outlines[1]}.")
-    lines.extend(
-        [
-            "",
-            "Для истории клиента составной ключ сразу задаёт диапазон его покупок и нужный порядок по времени и идентификатору. "
-            "Чтение заканчивается после 25 строк. Частичный индекс очереди содержит только ожидающие заказы. "
-            "Внутри него граница срока отсекает будущие резервы. Ключ аудита позволяет перейти к событиям "
-            "конкретной сущности и прочесть их в порядке убывания номера, сохранив ограничение LIMIT.",
-            "",
-            "## Цена индексов и границы измерения",
-            "",
-            "| Индекс | Размер, байт |",
-            "| --- | ---: |",
-            *[f"| {name} | {size} |" for name, size in stats["index_bytes"].items()],
-            "",
-            "Добавление заказа изменяет дерево истории клиента. Ожидающий заказ требует также записи в частичном индексе. "
-            "При завершении ожидания старая версия записи этого индекса подлежит очистке VACUUM. "
-            "Каждая запись журнала увеличивает дерево аудита. Эти операции создают нагрузку на запись и WAL. "
-            "Размеры оценены через pg_relation_size. Запросы выполнены последовательно одним клиентским подключением. "
-            "Планировщик мог задействовать параллельные серверные процессы. Перед каждой серией запрос прогревался. "
-            "Поле read показывает загрузку в буферы PostgreSQL, в том числе из кеша операционной системы. "
-            "Абсолютное время зависит от машины, распределения данных и параллельной нагрузки.",
-            "",
-            "## Воспроизведение",
-            "",
-            "В корне настроенного проекта запустите PostgreSQL и соберите образ приложения по инструкции README. "
-            "Чтобы увидеть таблицу в терминале, выполните команду",
-            "",
-            "```sh",
-            "docker compose run --rm init python -m scripts.benchmark --rows 100000",
-            "```",
-            "",
-            "Для сохранения отчёта и сырых планов в новом каталоге на Mac выполните",
-            "",
-            "```sh",
-            "mkdir -p benchmark-result",
-            "bench_run=$(docker compose run -d init python -m scripts.benchmark --rows 100000 --output /tmp/measurement)",
-            'docker logs --follow "$bench_run"',
-            'docker cp "$bench_run:/tmp/measurement/." benchmark-result/',
-            'docker rm "$bench_run"',
-            "```",
-            "",
-            "Измерительная БД получает случайное имя и удаляется при выходе из эксперимента. "
-            "Параметр --rows меняет размер выборки, --repetitions задаёт количество повторов.",
-            "",
-            "Файл results.json содержит параметры запросов, настройки планировщика, все времена и шесть планов. "
-            "Порядок величин и выбор узлов можно перепроверить повторным запуском.",
-            "",
-        ]
-    )
+            lines.append(label + outline)
+    lines.extend(["", "Размеры индексов (байт):"])
+    for name, size in stats["index_bytes"].items():
+        lines.append(f"{name:<28} {size:,}".replace(",", " "))
     return "\n".join(lines)
 
 
